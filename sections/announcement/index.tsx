@@ -18,8 +18,8 @@ export default function Announcement({ settings, store, model }: Props) {
 
   return (
     <div className="notice" style={colors} data-count={texts.length}>
-      {texts.map((text) => (
-        <p key={text}>{settings.link ? <Link href={toRoute(settings.link, store.base_url)}>{text}</Link> : text}</p>
+      {texts.map((text, index) => (
+        <p key={index}>{settings.link ? <Link href={toRoute(settings.link, store.base_url)}>{text}</Link> : text}</p>
       ))}
     </div>
   )

@@ -33,8 +33,8 @@ export default function Kits({ id, settings, store }: Props) {
                 <>
                   <p className="kit-label">Vem no kit</p>
                   <ul className="kit-items">
-                    {kit.contents.map((line) => (
-                      <li key={line}>
+                    {kit.contents.map((line, index) => (
+                      <li key={index}>
                         <Icon name="leaf" />
                         {line}
                       </li>
