@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8" />
+<title>Torra da estação</title>
+<link rel="stylesheet" href="banners.css" />
+<style>
+  .bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .bg::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(27 19 16 / 0.97), rgb(27 19 16 / 0.92) 48%, rgb(27 19 16 / 0.7) 78%, rgb(27 19 16 / 0.6));
+    content: '';
+  }
+
+  .copy {
+    position: absolute;
+    top: 50%;
+    left: 170px;
+    z-index: 2;
+    display: grid;
+    gap: 40px;
+    justify-items: start;
+    width: 1060px;
+    translate: 0 -50%;
+  }
+
+  .tag {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 176px;
+  }
+
+  .lede {
+    max-width: 900px;
+    font-size: 36px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .cta {
+    font-size: 32px;
+  }
+
+  .note {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+    color: var(--muted);
+    font-size: 26px;
+  }
+
+  .photo {
+    position: absolute;
+    top: 90px;
+    left: 1370px;
+    z-index: 2;
+    width: 820px;
+    height: 820px;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 40px 120px rgb(0 0 0 / 0.6);
+  }
+
+  .photo img {
+    object-position: 56% 50%;
+    filter: saturate(1.08) contrast(1.04);
+  }
+
+  .ring {
+    top: 5px;
+    left: 1285px;
+    z-index: 1;
+    width: 990px;
+    height: 990px;
+    color: var(--accent);
+    rotate: -24deg;
+  }
+
+  .price {
+    position: absolute;
+    top: 665px;
+    left: 1365px;
+    z-index: 3;
+    display: grid;
+    gap: 6px;
+    place-content: center;
+    width: 272px;
+    height: 272px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    text-align: center;
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.4);
+    rotate: -8deg;
+  }
+
+  .price::before {
+    position: absolute;
+    inset: 12px;
+    border: 2px dashed rgb(27 19 16 / 0.45);
+    border-radius: 50%;
+    content: '';
+  }
+
+  .price small {
+    font-size: 20px;
+  }
+
+  .price strong {
+    font: 600 58px/1 Fraunces;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .price span {
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .bg::after {
+      background: linear-gradient(rgb(27 19 16 / 0.72), rgb(27 19 16 / 0.9) 45%, rgb(27 19 16 / 0.97) 62%);
+    }
+
+    .copy {
+      top: 790px;
+      right: 80px;
+      left: 80px;
+      gap: 30px;
+      width: auto;
+      translate: none;
+    }
+
+    .tag {
+      font-size: 27px;
+    }
+
+    .title {
+      font-size: 138px;
+    }
+
+    .lede {
+      font-size: 41px;
+    }
+
+    .actions {
+      margin-top: 14px;
+    }
+
+    .cta {
+      font-size: 42px;
+    }
+
+    .photo {
+      top: 100px;
+      left: 260px;
+      width: 560px;
+      height: 560px;
+    }
+
+    .ring {
+      top: 32px;
+      left: 192px;
+      width: 696px;
+      height: 696px;
+    }
+
+    .price {
+      top: 462px;
+      left: 640px;
+      width: 236px;
+      height: 236px;
+    }
+
+    .price small,
+    .price span {
+      font-size: 17px;
+    }
+
+    .price strong {
+      font-size: 50px;
+    }
+  }
+</style>
+
+<body class="cafe grain">
+  <div class="bg"><img src="fotos/cafe-textura.jpg" alt="" /></div>
+
+  <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+    <path id="anel" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0" fill="none" />
+    <text style="font-size: 6.1px">
+      <textPath href="#anel" textLength="578" lengthAdjust="spacing">TORRA DA ESTAÇÃO • LOTE Nº 07 • SUL DE MINAS • TORRA DA ESTAÇÃO • LOTE Nº 07 • SUL DE MINAS • </textPath>
+    </text>
+  </svg>
+
+  <div class="photo"><img src="fotos/cafe-graos.jpg" alt="" /></div>
+
+  <p class="price"><small class="eyebrow">250 g</small><strong>R$ 49,90</strong><span>em grãos ou moído</span></p>
+
+  <div class="copy">
+    <p class="tag eyebrow">Lançamento · Lote Nº 07</p>
+    <h1 class="title">Torra da <em>estação</em></h1>
+    <p class="lede">
+      Bourbon amarelo do Sul de Minas, com notas de caramelo e laranja.<span class="only-desktop"> Torrado em pequenos lotes toda segunda-feira.</span>
+    </p>
+    <p class="actions">
+      <span class="cta">Provar o lançamento <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+      <span class="note only-desktop"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6.5h10v9H3z" /><path d="M13 9.5h4.5l3.5 3.5v2.5h-8" /><path d="M9 17.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" /><path d="M19 17.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" /></svg>Frete grátis acima de R$ 199</span>
+    </p>
+  </div>
+</body>
+</html>

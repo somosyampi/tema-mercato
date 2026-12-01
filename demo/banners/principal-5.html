@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8" />
+<title>Do produtor para a sua mesa</title>
+<link rel="stylesheet" href="banners.css" />
+<style>
+  body {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0 0 0 1060px;
+    overflow: hidden;
+  }
+
+  .photo img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 116%;
+    object-position: 100% 100%;
+    filter: saturate(1.08) contrast(1.04);
+  }
+
+  .photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--accent), transparent 16%);
+    content: '';
+  }
+
+  .copy {
+    position: absolute;
+    top: 50%;
+    left: 170px;
+    z-index: 2;
+    display: grid;
+    gap: 40px;
+    justify-items: start;
+    width: 1080px;
+    translate: 0 -50%;
+  }
+
+  .tag {
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 150px;
+  }
+
+  .title em {
+    color: var(--highlight);
+  }
+
+  .lede {
+    max-width: 900px;
+    color: rgb(255 248 238 / 0.88);
+    font-size: 36px;
+  }
+
+  .facts {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+  }
+
+  .facts li {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .facts strong {
+    display: block;
+    font: 600 40px/1 Fraunces;
+  }
+
+  .facts .icon {
+    width: 72px;
+    height: 72px;
+    padding: 16px;
+    border: 2px dashed rgb(255 248 238 / 0.6);
+    border-radius: 50%;
+    stroke-width: 1.6;
+  }
+
+  .cta {
+    margin-top: 8px;
+    background: var(--bg);
+    color: var(--accent);
+    font-size: 32px;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .photo {
+      inset: 0 0 auto;
+      height: 680px;
+    }
+
+    .photo img {
+      width: 128%;
+      height: 128%;
+    }
+
+    .photo::after {
+      background: linear-gradient(transparent 62%, var(--accent));
+    }
+
+    .copy {
+      top: 700px;
+      right: 80px;
+      left: 80px;
+      gap: 30px;
+      width: auto;
+      translate: none;
+    }
+
+    .tag {
+      font-size: 27px;
+    }
+
+    .title {
+      font-size: 112px;
+    }
+
+    .lede {
+      font-size: 40px;
+    }
+
+    .facts {
+      gap: 36px;
+    }
+
+    .facts li {
+      gap: 14px;
+      font-size: 24px;
+    }
+
+    .facts strong {
+      font-size: 38px;
+    }
+
+    .facts .icon {
+      width: 64px;
+      height: 64px;
+      padding: 14px;
+    }
+
+    .cta {
+      font-size: 40px;
+    }
+  }
+</style>
+
+<body class="tomate grain">
+  <div class="photo"><img src="fotos/feira.jpg" alt="" /></div>
+
+  <div class="copy">
+    <p class="tag eyebrow">Nossa história</p>
+    <h1 class="title">Do produtor para a <em>sua mesa</em></h1>
+    <p class="lede">Compramos direto de quem planta, cura e torra.<span class="only-desktop"> Sem atravessador e com preço justo para os dois lados.</span></p>
+    <ul class="facts">
+      <li><svg class="icon" viewBox="0 0 24 24"><path d="M12 20v-8" /><path d="M12 12c0-3.5-2.5-6-6.5-6 0 3.5 2.5 6 6.5 6Z" /><path d="M12 14.5c0-3 2-5.5 6-5.5 0 3-2 5.5-6 5.5Z" /></svg><span><strong>40</strong>produtores</span></li>
+      <li><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><path d="M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" /></svg><span><strong>12</strong>estados</span></li>
+      <li><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M4.2 7.5l15.6 9" /><path d="M4.2 16.5l15.6-9" /><path d="M9.5 4.5 12 6.5l2.5-2" /><path d="M9.5 19.5 12 17.5l2.5 2" /></svg><span><strong>24 h</strong>refrigerado</span></li>
+    </ul>
+    <span class="cta">Conhecer os produtores <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+  </div>
+</body>
+</html>

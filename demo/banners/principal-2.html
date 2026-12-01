@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8" />
+<title>Queijos de montanha</title>
+<link rel="stylesheet" href="banners.css" />
+<style>
+  body {
+    background: radial-gradient(circle at 78% 110%, var(--surface) 0 38%, transparent 38.1%), var(--bg);
+  }
+
+  .copy {
+    position: absolute;
+    top: 50%;
+    left: 170px;
+    z-index: 2;
+    display: grid;
+    gap: 40px;
+    justify-items: start;
+    width: 960px;
+    translate: 0 -50%;
+  }
+
+  .tag {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 168px;
+  }
+
+  .lede {
+    max-width: 860px;
+    font-size: 36px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .cta {
+    font-size: 32px;
+  }
+
+  .note {
+    display: grid;
+    color: var(--muted);
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .note strong {
+    color: var(--text);
+    font: 600 44px/1.1 Fraunces;
+    letter-spacing: -0.02em;
+  }
+
+  .arch {
+    position: absolute;
+    top: 96px;
+    left: 1240px;
+    width: 1000px;
+    height: 904px;
+  }
+
+  .arch::before {
+    position: absolute;
+    inset: -28px -28px 0;
+    border: 3px dashed var(--accent);
+    border-bottom: 0;
+    border-radius: 528px 528px 0 0;
+    content: '';
+  }
+
+  .arch figure {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 500px 500px 0 0;
+  }
+
+  .arch img {
+    object-position: 62% 40%;
+    filter: saturate(1.06) contrast(1.05);
+  }
+
+  .seal {
+    position: absolute;
+    top: 40px;
+    left: 1120px;
+    z-index: 3;
+    display: grid;
+    place-content: center;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--highlight);
+    color: var(--on-highlight);
+    text-align: center;
+    box-shadow: 0 20px 50px rgb(43 26 18 / 0.25);
+    rotate: -10deg;
+  }
+
+  .seal .ring {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .seal strong {
+    font: 600 96px/0.9 Fraunces;
+    letter-spacing: -0.04em;
+  }
+
+  .seal span {
+    font: italic 500 30px/1 Fraunces;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    body {
+      background: radial-gradient(circle at 50% 26%, var(--surface) 0 30%, transparent 30.1%), var(--bg);
+    }
+
+    .copy {
+      top: 744px;
+      right: 80px;
+      left: 80px;
+      gap: 28px;
+      width: auto;
+      translate: none;
+    }
+
+    .tag {
+      font-size: 27px;
+    }
+
+    .title {
+      font-size: 124px;
+    }
+
+    .lede {
+      font-size: 41px;
+    }
+
+    .actions {
+      margin-top: 12px;
+    }
+
+    .cta {
+      font-size: 42px;
+    }
+
+    .arch {
+      top: 96px;
+      left: 160px;
+      width: 760px;
+      height: 590px;
+    }
+
+    .arch::before {
+      inset: -24px -24px -24px;
+      border-bottom: 3px dashed var(--accent);
+      border-radius: 404px 404px 24px 24px;
+    }
+
+    .arch figure {
+      border-radius: 380px 380px 0 0;
+    }
+
+    .seal {
+      top: 40px;
+      left: 46px;
+      width: 236px;
+      height: 236px;
+    }
+
+    .seal strong {
+      font-size: 74px;
+    }
+
+    .seal span {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<body class="tomate grain">
+  <div class="arch"><figure><img src="fotos/queijo.jpg" alt="" /></figure></div>
+
+  <div class="seal">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <path id="anel" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" fill="none" />
+      <text style="font-size: 12.5px">
+        <textPath href="#anel" textLength="527" lengthAdjust="spacing">LEITE CRU • CURA LENTA • LEITE CRU • CURA LENTA • </textPath>
+      </text>
+    </svg>
+    <strong>90</strong><span>dias de cura</span>
+  </div>
+
+  <div class="copy">
+    <p class="tag eyebrow">Nova coleção</p>
+    <h1 class="title">Queijos de <em>montanha</em></h1>
+    <p class="lede">
+      Canastra, Serro e Mantiqueira<span class="only-desktop">: queijos de leite cru curados por pequenos produtores</span><span class="only-mobile">, de pequenos produtores</span> que a gente visita.
+    </p>
+    <p class="actions">
+      <span class="cta">Conhecer a coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+      <span class="note only-desktop">Kit com 3 queijos <strong>R$ 139,90</strong></span>
+    </p>
+  </div>
+</body>
+</html>

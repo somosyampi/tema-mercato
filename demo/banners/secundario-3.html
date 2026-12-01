@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8" />
+<title>Receita da semana</title>
+<link rel="stylesheet" href="banners.css" />
+<style>
+  .photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .photo img {
+    object-position: 60% 50%;
+    filter: saturate(1.05) contrast(1.05);
+  }
+
+  .photo::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(27 19 16 / 0.92), rgb(27 19 16 / 0.7) 42%, rgb(27 19 16 / 0) 72%),
+      linear-gradient(0deg, rgb(27 19 16 / 0.5), transparent 40%);
+    content: '';
+  }
+
+  .copy {
+    position: absolute;
+    bottom: 70px;
+    left: 70px;
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+    width: 600px;
+  }
+
+  .tag {
+    color: var(--accent);
+    font-size: 18px;
+  }
+
+  .title {
+    font-size: 84px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 30px;
+    color: var(--muted);
+    font-size: 22px;
+    list-style: none;
+  }
+
+  .meta li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .meta .icon {
+    width: 30px;
+    height: 30px;
+    color: var(--accent);
+    stroke-width: 1.7;
+  }
+
+  .cta {
+    margin-top: 6px;
+    font-size: 24px;
+  }
+</style>
+
+<body class="cafe grain">
+  <div class="photo"><img src="fotos/pao-azeitona.jpg" alt="" /></div>
+
+  <div class="copy">
+    <p class="tag eyebrow">Receita da semana</p>
+    <h1 class="title">Pão de azeitona <em>com alecrim</em></h1>
+    <ul class="meta">
+      <li><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path d="M12 7.5V12l3 2" /></svg>1 h 40</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><path d="M4 10h16v3.5a6.5 6.5 0 0 1-6.5 6.5h-3A6.5 6.5 0 0 1 4 13.5V10Z" /><path d="M2 11.5h2" /><path d="M20 11.5h2" /><path d="M8.5 10V8.5a3.5 3.5 0 0 1 7 0V10" /></svg>Rende 2 pães</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><path d="M5.5 18.5C5 11 9.5 5.5 19 5c.5 9.5-5 14-13.5 13.5Z" /><path d="M5.5 18.5 13 11" /></svg>Fácil</li>
+    </ul>
+    <span class="cta">Ver a receita <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+  </div>
+</body>
+</html>

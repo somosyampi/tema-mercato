@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8" />
+<title>Cestas que dizem obrigado</title>
+<link rel="stylesheet" href="banners.css" />
+<style>
+  body {
+    background: var(--surface);
+  }
+
+  .disc {
+    position: absolute;
+    top: 470px;
+    left: 560px;
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background: var(--highlight);
+  }
+
+  .photo {
+    position: absolute;
+    top: 60px;
+    left: 160px;
+    width: 720px;
+    height: 880px;
+    overflow: hidden;
+    border-radius: 36px;
+    box-shadow: 0 40px 90px rgb(43 26 18 / 0.28);
+  }
+
+  .photo img {
+    object-position: 50% 60%;
+    filter: saturate(1.05) contrast(1.03);
+  }
+
+  .string {
+    position: absolute;
+    top: 40px;
+    left: 780px;
+    width: 220px;
+    height: 230px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .label {
+    position: absolute;
+    top: 200px;
+    left: 850px;
+    z-index: 2;
+    width: 440px;
+    filter: drop-shadow(0 22px 26px rgb(43 26 18 / 0.24));
+    rotate: -9deg;
+  }
+
+  .label p {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 34px 40px 34px 92px;
+    background: var(--bg);
+    clip-path: polygon(48px 0, 100% 0, 100% 100%, 48px 100%, 0 50%);
+  }
+
+  .label p::before {
+    position: absolute;
+    top: 50%;
+    left: 34px;
+    width: 26px;
+    height: 26px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+    content: '';
+    translate: 0 -50%;
+  }
+
+  .label p::after {
+    position: absolute;
+    inset: 14px 14px 14px 76px;
+    border: 2px dashed #e2cba6;
+    content: '';
+  }
+
+  .label small {
+    color: var(--muted);
+    font-size: 21px;
+  }
+
+  .label strong {
+    color: var(--accent);
+    font: 600 72px/1 Fraunces;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .copy {
+    position: absolute;
+    top: 50%;
+    left: 1300px;
+    z-index: 2;
+    display: grid;
+    gap: 40px;
+    justify-items: start;
+    width: 960px;
+    translate: 0 -50%;
+  }
+
+  .tag {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 160px;
+  }
+
+  .lede {
+    font-size: 36px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .cta {
+    font-size: 32px;
+  }
+
+  .note {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+    color: var(--muted);
+    font-size: 26px;
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .disc {
+      top: -150px;
+      left: 640px;
+      width: 560px;
+      height: 560px;
+    }
+
+    .photo {
+      top: 70px;
+      left: 70px;
+      width: 940px;
+      height: 600px;
+      border-radius: 32px;
+    }
+
+    .photo img {
+      object-position: 50% 62%;
+    }
+
+    .string {
+      display: none;
+    }
+
+    .label {
+      top: 520px;
+      left: 580px;
+      width: 400px;
+      rotate: -7deg;
+    }
+
+    .label p {
+      padding: 28px 34px 28px 84px;
+    }
+
+    .label strong {
+      font-size: 64px;
+    }
+
+    .copy {
+      top: 756px;
+      right: 80px;
+      left: 80px;
+      gap: 28px;
+      width: auto;
+      translate: none;
+    }
+
+    .tag {
+      font-size: 27px;
+    }
+
+    .title {
+      font-size: 118px;
+    }
+
+    .lede {
+      font-size: 41px;
+    }
+
+    .actions {
+      margin-top: 12px;
+    }
+
+    .cta {
+      font-size: 42px;
+    }
+  }
+</style>
+
+<body class="tomate grain">
+  <div class="disc"></div>
+  <div class="photo"><img src="fotos/vinho-queijo.jpg" alt="" /></div>
+  <svg class="string" viewBox="0 0 220 230" aria-hidden="true"><path d="M0 22C70 0 120 40 110 110s20 90 96 110" /></svg>
+
+  <div class="label"><p><small class="eyebrow">A partir de</small><strong>R$ 189,90</strong></p></div>
+
+  <div class="copy">
+    <p class="tag eyebrow">Presentes de fim de ano</p>
+    <h1 class="title">Cestas que dizem <em>obrigado</em></h1>
+    <p class="lede">
+      Vinho, queijos, mel e geleias em cestas montadas à mão<span class="only-desktop">, com cartão escrito por nós. Entrega com hora marcada</span>.
+    </p>
+    <p class="actions">
+      <span class="cta">Montar minha cesta <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+      <span class="note only-desktop"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10h16v3.5H4z" /><path d="M5.5 13.5V20h13v-6.5" /><path d="M12 10v10" /><path d="M12 10c-2 0-4.5-1-4.5-3 0-1.2 1-2 2-2 1.8 0 2.5 2.5 2.5 5Zm0 0c2 0 4.5-1 4.5-3 0-1.2-1-2-2-2-1.8 0-2.5 2.5-2.5 5Z" /></svg>Cartão escrito à mão</span>
+    </p>
+  </div>
+</body>
+</html>
