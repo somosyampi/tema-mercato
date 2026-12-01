@@ -2,7 +2,9 @@
   "name": "Banner principal",
   "icon": "principal-banner",
   "pages": [
-    "home"
+    "home",
+    "listing",
+    "page"
   ],
   "limit": 1,
   "settings": [
@@ -10,7 +12,278 @@
       "id": "banners",
       "type": "banners",
       "label": "Banners",
-      "max": 6
+      "max": 5,
+      "help": "Sem banner, o título fica sobre a cor de fundo. Com mais de um, eles passam lado a lado.",
+      "group": "Imagens"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Empório & mercearia fina",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Sabores de verdade,\ndireto do produtor",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Queijos, cafés, azeites e doces escolhidos a dedo, com entrega refrigerada na sua porta.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "default": "Ver os produtos",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta2_label",
+      "type": "text",
+      "label": "Segundo botão: texto",
+      "default": "",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta2_link",
+      "type": "url",
+      "label": "Segundo botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "stamp",
+      "type": "text",
+      "label": "Selo giratório",
+      "default": "Feito com carinho • desde 1987 •",
+      "help": "O texto que gira em volta do selo redondo. Vazio, o selo não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "plate",
+      "type": "boolean",
+      "label": "Círculo decorativo",
+      "default": true,
+      "group": "Layout",
+      "help": "Sem banner, um círculo na cor de destaque ao lado do título."
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Texto",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "Sobre a imagem"
+        },
+        {
+          "value": "split",
+          "label": "Ao lado"
+        },
+        {
+          "value": "image",
+          "label": "Só a imagem"
+        }
+      ],
+      "default": "split",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "media_side",
+      "type": "select",
+      "label": "Imagem",
+      "options": [
+        {
+          "value": "right",
+          "label": "À direita"
+        },
+        {
+          "value": "left",
+          "label": "À esquerda"
+        }
+      ],
+      "default": "right",
+      "display": "buttons",
+      "visible_if": {
+        "layout": "split"
+      },
+      "group": "Layout"
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Altura",
+      "options": [
+        {
+          "value": "auto",
+          "label": "A da imagem"
+        },
+        {
+          "value": "medium",
+          "label": "Média"
+        },
+        {
+          "value": "tall",
+          "label": "Tela cheia"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento do texto",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "overlay",
+      "type": "number",
+      "label": "Escurecer a imagem (%)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 35,
+      "visible_if": {
+        "layout": "overlay"
+      },
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "surface",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "card",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "small",
+      "display": "buttons",
+      "group": "Cores e espaço"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "name": "Categorias",
+  "name": "Lista de categorias",
   "icon": "grid-2-plus",
   "pages": [
     "home",
@@ -10,10 +10,19 @@
   ],
   "settings": [
     {
-      "id": "title",
+      "id": "eyebrow",
       "type": "text",
+      "label": "Sobretítulo",
+      "default": "",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
       "label": "Título",
-      "default": "Compre por categoria"
+      "default": "Explore a despensa",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
     },
     {
       "id": "items",
@@ -32,13 +41,194 @@
           "label": "Imagem",
           "help": "Vazio, vale a capa da categoria."
         }
-      ]
+      ],
+      "group": "Conteúdo",
+      "help": "Sem nenhuma escolhida, aparecem as categorias principais da loja."
+    },
+    {
+      "id": "shape",
+      "type": "select",
+      "label": "Formato",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Círculo"
+        },
+        {
+          "value": "arch",
+          "label": "Arco"
+        },
+        {
+          "value": "square",
+          "label": "Quadrado"
+        },
+        {
+          "value": "label",
+          "label": "Etiqueta"
+        }
+      ],
+      "default": "circle",
+      "display": "buttons",
+      "help": "Etiqueta mostra só o nome, sem imagem.",
+      "group": "Layout"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Por linha no computador",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6,
+      "group": "Layout"
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "No celular",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "Carrossel"
+        },
+        {
+          "value": "grid",
+          "label": "Grade"
+        }
+      ],
+      "default": "scroll",
+      "display": "buttons",
+      "group": "Layout"
     },
     {
       "id": "names",
       "type": "boolean",
       "label": "Mostrar os nomes",
-      "default": true
+      "default": true,
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento do título",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "center",
+      "display": "buttons",
+      "group": "Cores e espaço"
     }
   ]
 }

@@ -8,31 +8,60 @@
   "static": true,
   "settings": [
     {
+      "id": "categories",
+      "type": "boolean",
+      "label": "Categorias da loja",
+      "default": true,
+      "group": "Menu"
+    },
+    {
       "id": "promotions",
       "type": "boolean",
-      "label": "Promoções no menu",
-      "default": true
+      "label": "Promoções",
+      "default": true,
+      "group": "Menu"
+    },
+    {
+      "id": "links",
+      "type": "list",
+      "label": "Links extras",
+      "max": 6,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        }
+      ],
+      "default": [],
+      "help": "Páginas como Receitas ou Sobre nós, depois das categorias.",
+      "group": "Menu"
     },
     {
       "id": "search_placeholder",
       "type": "text",
       "label": "Texto do campo",
-      "group": "Busca",
-      "default": "Buscar"
+      "default": "Buscar queijos, cafés, vinhos…",
+      "group": "Busca"
     },
     {
       "id": "search_complete",
       "type": "boolean",
       "label": "Sugestões enquanto digita",
-      "group": "Busca",
-      "default": true
+      "default": true,
+      "group": "Busca"
     },
     {
       "id": "search_popular",
       "type": "boolean",
       "label": "Mais buscados ao clicar no campo",
-      "group": "Busca",
-      "default": true
+      "default": true,
+      "group": "Busca"
     }
   ]
 }

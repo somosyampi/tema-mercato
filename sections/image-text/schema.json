@@ -1,0 +1,236 @@
+{
+  "name": "Imagem com texto",
+  "icon": "text-banners",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "image",
+      "type": "image",
+      "label": "Imagem",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Nossa história",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Uma mercearia de bairro,\ncom alma de feira",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Começamos numa banca de feira, vendendo o queijo da família. Hoje reunimos dezenas de pequenos produtores, sem perder o cuidado de escolher cada item."
+            }
+          ]
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "default": "Conheça a loja",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "media_side",
+      "type": "select",
+      "label": "Imagem",
+      "options": [
+        {
+          "value": "left",
+          "label": "À esquerda"
+        },
+        {
+          "value": "right",
+          "label": "À direita"
+        }
+      ],
+      "default": "left",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "shape",
+      "type": "select",
+      "label": "Formato da imagem",
+      "options": [
+        {
+          "value": "rounded",
+          "label": "Arredondada"
+        },
+        {
+          "value": "arch",
+          "label": "Arco"
+        },
+        {
+          "value": "circle",
+          "label": "Círculo"
+        },
+        {
+          "value": "square",
+          "label": "Reta"
+        }
+      ],
+      "default": "arch",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "media_width",
+      "type": "select",
+      "label": "Largura da imagem",
+      "options": [
+        {
+          "value": "40",
+          "label": "40%"
+        },
+        {
+          "value": "50",
+          "label": "50%"
+        },
+        {
+          "value": "60",
+          "label": "60%"
+        }
+      ],
+      "default": "50",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}

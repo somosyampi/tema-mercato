@@ -11,14 +11,20 @@
       "id": "whatsapp",
       "type": "boolean",
       "label": "WhatsApp",
-      "help": "Os números vêm dos dados da loja.",
-      "default": true
+      "default": true,
+      "help": "Os números vêm dos dados da loja."
     },
     {
       "id": "phone",
       "type": "boolean",
       "label": "Telefone",
       "default": false
+    },
+    {
+      "id": "hours",
+      "type": "text",
+      "label": "Horário de atendimento",
+      "default": "Seg. a sáb., das 8h às 18h"
     },
     {
       "id": "tracking",

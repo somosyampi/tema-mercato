@@ -1,35 +1,24 @@
-import { RichText } from '@yampi/store-components/rich-text'
-import type { CSSProperties } from 'react'
-import { ICONS } from '../../src/icons'
-import type { Props, Settings } from '../../src/shared'
+import { Block, Icon, type Props, type Settings } from '../../src/shared'
 
 export default function Perks({ settings }: Props) {
-  if (!settings.items.length) return false
+  const items = (settings.items as Settings[]).filter((item) => item.title || item.text)
+  if (!items.length) return null
 
   return (
-    <ul className="perks" style={{ '--perk-icon': settings.icon_color ?? undefined, '--perk-text': settings.text_color ?? undefined } as CSSProperties}>
-      {settings.items.map((item: Settings, index: number) => {
-        const shape = ICONS[item.icon ?? '']
-
-        return (
+    <Block settings={settings} name="perks">
+      <ul className="perk-list" data-layout={settings.layout} data-icons={settings.icon_style} data-count={items.length}>
+        {items.map((item, index) => (
           <li key={index}>
-            {shape && (
-              <svg className="perk-icon" viewBox={shape.viewBox} fill="currentColor" aria-hidden="true">
-                {shape.paths.map(({ d, evenodd }) => (
-                  <path key={d} d={d} fillRule={evenodd ? 'evenodd' : undefined} clipRule={evenodd ? 'evenodd' : undefined} />
-                ))}
-              </svg>
-            )}
-            {typeof item.text === 'string' ? (
-              <span dangerouslySetInnerHTML={{ __html: item.text }} />
-            ) : (
-              <span>
-                <RichText value={item.text} inline />
-              </span>
-            )}
+            <span className="perk-icon">
+              <Icon name={item.icon} />
+            </span>
+            <span>
+              {item.title && <strong>{item.title}</strong>}
+              {item.text && <span>{item.text}</span>}
+            </span>
           </li>
-        )
-      })}
-    </ul>
+        ))}
+      </ul>
+    </Block>
   )
 }

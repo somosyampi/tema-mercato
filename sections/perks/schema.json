@@ -16,7 +16,7 @@
       "id": "items",
       "type": "list",
       "label": "Itens",
-      "max": 12,
+      "max": 8,
       "fields": [
         {
           "id": "icon",
@@ -24,137 +24,309 @@
           "label": "Ícone",
           "options": [
             {
-              "value": "money",
-              "label": "Desconto / Preço",
-              "image": "/icons/money.svg"
+              "value": "truck",
+              "label": "Entrega",
+              "image": "/icons/truck.svg"
             },
             {
-              "value": "star-rating",
-              "label": "Favorito / Qualidade",
-              "image": "/icons/star-rating.svg"
-            },
-            {
-              "value": "shipment",
-              "label": "Frete / Entrega",
-              "image": "/icons/shipment.svg"
-            },
-            {
-              "value": "billet",
-              "label": "Pagamento boleto",
-              "image": "/icons/billet.svg"
-            },
-            {
-              "value": "credit-card",
-              "label": "Pagamento cartão",
-              "image": "/icons/credit-card.svg"
-            },
-            {
-              "value": "pix",
-              "label": "Pagamento pix",
-              "image": "/icons/pix.svg"
+              "value": "snowflake",
+              "label": "Refrigerado",
+              "image": "/icons/snowflake.svg"
             },
             {
               "value": "clock",
-              "label": "Prazo / Tempo",
+              "label": "Prazo e horário",
               "image": "/icons/clock.svg"
             },
             {
+              "value": "leaf",
+              "label": "Orgânico",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "sprout",
+              "label": "Natural",
+              "image": "/icons/sprout.svg"
+            },
+            {
+              "value": "wheat-off",
+              "label": "Sem glúten",
+              "image": "/icons/wheat-off.svg"
+            },
+            {
+              "value": "milk-off",
+              "label": "Sem lactose",
+              "image": "/icons/milk-off.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Feito com carinho",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "chef",
+              "label": "Artesanal",
+              "image": "/icons/chef.svg"
+            },
+            {
+              "value": "cup",
+              "label": "Café",
+              "image": "/icons/cup.svg"
+            },
+            {
+              "value": "wine",
+              "label": "Vinhos e bebidas",
+              "image": "/icons/wine.svg"
+            },
+            {
+              "value": "cheese",
+              "label": "Queijos e frios",
+              "image": "/icons/cheese.svg"
+            },
+            {
+              "value": "jar",
+              "label": "Conservas e geleias",
+              "image": "/icons/jar.svg"
+            },
+            {
+              "value": "basket",
+              "label": "Cesta e kit",
+              "image": "/icons/basket.svg"
+            },
+            {
               "value": "gift",
-              "label": "Presente / Brinde",
+              "label": "Presente",
               "image": "/icons/gift.svg"
             },
             {
-              "value": "package",
-              "label": "Produto / Embalagem",
-              "image": "/icons/package.svg"
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
             },
             {
-              "value": "lock",
-              "label": "Segurança",
-              "image": "/icons/lock.svg"
+              "value": "pin",
+              "label": "Origem",
+              "image": "/icons/pin.svg"
             },
             {
-              "value": "support",
-              "label": "Suporte / Atendimento",
-              "image": "/icons/support.svg"
+              "value": "calendar",
+              "label": "Estação e calendário",
+              "image": "/icons/calendar.svg"
+            },
+            {
+              "value": "pot",
+              "label": "Receita e cozinha",
+              "image": "/icons/pot.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Compra segura",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "card",
+              "label": "Cartão",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
             },
             {
               "value": "refresh",
-              "label": "Troca / Devolução",
+              "label": "Troca e devolução",
               "image": "/icons/refresh.svg"
             }
           ],
+          "default": "truck",
           "display": "images"
         },
         {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
+        },
+        {
           "id": "text",
-          "type": "richtext",
+          "type": "text",
           "label": "Texto"
         }
       ],
       "default": [
         {
-          "icon": "shipment",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Envio rápido e garantido",
-                  "bold": true
-                },
-                {
-                  "text": ", para todo Brasil"
-                }
-              ]
-            }
-          ]
+          "icon": "snowflake",
+          "title": "Entrega refrigerada",
+          "text": "Frios e laticínios em caixa térmica"
         },
         {
-          "icon": "credit-card",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Parcele suas compras",
-                  "bold": true
-                },
-                {
-                  "text": " com cartão de crédito"
-                }
-              ]
-            }
-          ]
+          "icon": "pin",
+          "title": "Direto do produtor",
+          "text": "Pequenos produtores de todo o Brasil"
         },
         {
-          "icon": "lock",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Loja confiável",
-                  "bold": true
-                },
-                {
-                  "text": " com tecnologia segura"
-                }
-              ]
-            }
-          ]
+          "icon": "pix",
+          "title": "Desconto no Pix",
+          "text": "Pague à vista e economize"
+        },
+        {
+          "icon": "gift",
+          "title": "Embalagem para presente",
+          "text": "Com cartão e recado escrito à mão"
         }
-      ]
+      ],
+      "group": "Conteúdo"
     },
     {
-      "id": "icon_color",
+      "id": "layout",
+      "type": "select",
+      "label": "Disposição",
+      "options": [
+        {
+          "value": "row",
+          "label": "Em linha"
+        },
+        {
+          "value": "cards",
+          "label": "Em cards"
+        }
+      ],
+      "default": "row",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "icon_style",
+      "type": "select",
+      "label": "Ícones",
+      "options": [
+        {
+          "value": "plain",
+          "label": "Simples"
+        },
+        {
+          "value": "badge",
+          "label": "Em círculo"
+        }
+      ],
+      "default": "badge",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
       "type": "color",
-      "label": "Cor dos ícones"
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
     },
     {
       "id": "text_color",
       "type": "color",
-      "label": "Cor do texto"
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "small",
+      "display": "buttons",
+      "group": "Cores e espaço"
     }
   ]
 }

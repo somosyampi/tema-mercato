@@ -1,5 +1,5 @@
 {
-  "name": "Banners",
+  "name": "Banners promocionais",
   "icon": "banner",
   "pages": [
     "home",
@@ -13,22 +13,159 @@
       "id": "banners",
       "type": "banners",
       "label": "Banners",
-      "max": 3
+      "max": 3,
+      "group": "Imagens"
     },
     {
-      "id": "mosaic",
-      "type": "boolean",
-      "label": "Mosaico",
-      "default": false
+      "id": "layout",
+      "type": "select",
+      "label": "Disposição",
+      "options": [
+        {
+          "value": "row",
+          "label": "Lado a lado"
+        },
+        {
+          "value": "mosaic",
+          "label": "Mosaico"
+        },
+        {
+          "value": "stack",
+          "label": "Um embaixo do outro"
+        }
+      ],
+      "default": "row",
+      "display": "buttons",
+      "group": "Layout"
     },
     {
       "id": "flip",
       "type": "boolean",
       "label": "Inverter o mosaico",
+      "default": false,
       "visible_if": {
-        "mosaic": true
+        "layout": "mosaic"
       },
-      "default": false
+      "group": "Layout"
+    },
+    {
+      "id": "full",
+      "type": "boolean",
+      "label": "Largura total",
+      "default": false,
+      "group": "Layout"
+    },
+    {
+      "id": "rounded",
+      "type": "boolean",
+      "label": "Cantos arredondados",
+      "default": true,
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "small",
+      "display": "buttons",
+      "group": "Cores e espaço"
     }
   ]
 }

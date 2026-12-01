@@ -8,68 +8,98 @@
   "static": true,
   "settings": [
     {
+      "id": "about",
+      "type": "textarea",
+      "label": "Sobre a loja",
+      "default": "",
+      "help": "Vazio, vale a descrição da loja.",
+      "group": "Marca"
+    },
+    {
+      "id": "wordmark",
+      "type": "boolean",
+      "label": "Nome da loja em letras grandes",
+      "default": true,
+      "help": "No pé da página, ocupando a largura toda.",
+      "group": "Marca"
+    },
+    {
       "id": "whatsapp",
       "type": "boolean",
       "label": "WhatsApp",
-      "group": "Contato",
+      "default": true,
       "help": "Os contatos e as redes vêm dos dados da loja.",
-      "default": true
+      "group": "Contato"
     },
     {
       "id": "phone",
       "type": "boolean",
       "label": "Telefone",
-      "group": "Contato",
-      "default": false
+      "default": false,
+      "group": "Contato"
     },
     {
       "id": "email",
       "type": "boolean",
       "label": "E-mail",
-      "group": "Contato",
-      "default": false
+      "default": true,
+      "group": "Contato"
+    },
+    {
+      "id": "address",
+      "type": "boolean",
+      "label": "Endereço",
+      "default": false,
+      "group": "Contato"
     },
     {
       "id": "facebook",
       "type": "boolean",
       "label": "Facebook",
-      "group": "Redes sociais",
-      "default": true
+      "default": true,
+      "group": "Redes sociais"
     },
     {
       "id": "instagram",
       "type": "boolean",
       "label": "Instagram",
-      "group": "Redes sociais",
-      "default": true
+      "default": true,
+      "group": "Redes sociais"
     },
     {
       "id": "youtube",
       "type": "boolean",
       "label": "YouTube",
-      "group": "Redes sociais",
-      "default": true
+      "default": true,
+      "group": "Redes sociais"
     },
     {
       "id": "pinterest",
       "type": "boolean",
       "label": "Pinterest",
-      "group": "Redes sociais",
-      "default": true
+      "default": true,
+      "group": "Redes sociais"
     },
     {
       "id": "tiktok",
       "type": "boolean",
       "label": "TikTok",
-      "group": "Redes sociais",
-      "default": true
+      "default": true,
+      "group": "Redes sociais"
     },
     {
       "id": "twitter",
       "type": "boolean",
       "label": "X (Twitter)",
-      "group": "Redes sociais",
-      "default": true
+      "default": true,
+      "group": "Redes sociais"
+    },
+    {
+      "id": "payments",
+      "type": "boolean",
+      "label": "Formas de pagamento",
+      "default": true,
+      "group": "Pagamento"
     }
   ]
 }

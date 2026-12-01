@@ -1,0 +1,219 @@
+{
+  "name": "Faixa animada",
+  "icon": "text-box",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "header",
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Frases",
+      "max": 10,
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Frase"
+        }
+      ],
+      "default": [
+        {
+          "text": "Colhido na hora certa"
+        },
+        {
+          "text": "Feito em pequenos lotes"
+        },
+        {
+          "text": "Direto do produtor"
+        },
+        {
+          "text": "Entrega refrigerada"
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "icon",
+      "type": "select",
+      "label": "Separador",
+      "options": [
+        {
+          "value": "star",
+          "label": "Estrela"
+        },
+        {
+          "value": "leaf",
+          "label": "Folha"
+        },
+        {
+          "value": "heart",
+          "label": "Coração"
+        },
+        {
+          "value": "dot",
+          "label": "Ponto"
+        }
+      ],
+      "default": "star",
+      "display": "buttons",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "speed",
+      "type": "select",
+      "label": "Velocidade",
+      "options": [
+        {
+          "value": "slow",
+          "label": "Lenta"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "fast",
+          "label": "Rápida"
+        },
+        {
+          "value": "still",
+          "label": "Parada"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons",
+      "help": "Para quem pede menos movimento no sistema, ela fica parada.",
+      "group": "Layout"
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho",
+      "options": [
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "large",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "font",
+      "type": "select",
+      "label": "Fonte",
+      "options": [
+        {
+          "value": "heading",
+          "label": "A dos títulos"
+        },
+        {
+          "value": "body",
+          "label": "A do texto"
+        }
+      ],
+      "default": "heading",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tilt",
+      "type": "boolean",
+      "label": "Inclinada",
+      "default": false,
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "highlight",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "none",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}
