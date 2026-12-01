@@ -24,6 +24,7 @@
     "header_text": "#2b1a12",
     "header_layout": "left",
     "menu_style": "links",
+    "mobile_menu": "drawer",
     "notice_background": "#c2341b",
     "notice_text": "#fff8ee",
     "footer_background": "#2b1a12",
@@ -56,6 +57,8 @@
     "cart_layout": "drawer",
     "footer_style": "columns",
     "product_gallery": "side",
-    "product_photo": "contain"
+    "product_photo": "contain",
+    "product_info": "accordion",
+    "listing_filters": "sidebar"
   }
 }

@@ -215,43 +215,67 @@
   {
     "id": "header_layout",
     "type": "select",
-    "label": "Logo",
+    "label": "Estilo",
     "group": "Cabeçalho",
     "options": [
       {
         "value": "left",
-        "label": "À esquerda"
+        "label": "Logo à esquerda, menu na linha"
       },
       {
         "value": "center",
-        "label": "No centro"
+        "label": "Logo no centro, menu embaixo"
+      },
+      {
+        "value": "minimal",
+        "label": "Mínimo, menu na gaveta"
       }
     ],
     "default": "left",
-    "display": "buttons"
+    "help": "O mínimo guarda as categorias atrás do botão de menu também no computador."
   },
   {
     "id": "menu_style",
     "type": "select",
-    "label": "Menu",
+    "label": "Links do menu",
     "group": "Cabeçalho",
     "options": [
       {
         "value": "links",
-        "label": "Links"
+        "label": "Texto"
       },
       {
         "value": "pills",
         "label": "Etiquetas"
-      },
-      {
-        "value": "drawer",
-        "label": "Painel lateral"
       }
     ],
     "default": "links",
     "display": "buttons",
-    "help": "Painel lateral guarda as categorias atrás do botão de menu também no computador."
+    "visible_if": {
+      "header_layout": [
+        "left",
+        "center"
+      ]
+    }
+  },
+  {
+    "id": "mobile_menu",
+    "type": "select",
+    "label": "Menu aberto",
+    "group": "Cabeçalho",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Gaveta lateral"
+      },
+      {
+        "value": "full",
+        "label": "Tela cheia"
+      }
+    ],
+    "default": "drawer",
+    "display": "buttons",
+    "help": "Como o menu abre no celular e, no estilo mínimo, também no computador."
   },
   {
     "id": "header_sticky",
@@ -259,6 +283,14 @@
     "label": "Fixo ao rolar a página",
     "group": "Cabeçalho",
     "default": true
+  },
+  {
+    "id": "header_transparent",
+    "type": "boolean",
+    "label": "Transparente sobre o banner principal",
+    "group": "Cabeçalho",
+    "default": false,
+    "help": "Na página inicial que começa pelo banner principal com a imagem de fundo. Ali o cabeçalho rola com a página."
   },
   {
     "id": "notice_background",
@@ -917,20 +949,23 @@
   {
     "id": "product_gallery",
     "type": "select",
-    "label": "Miniaturas das fotos",
+    "label": "Galeria de fotos",
     "group": "Página de produto",
     "options": [
       {
         "value": "side",
-        "label": "Ao lado"
+        "label": "Miniaturas ao lado"
       },
       {
         "value": "below",
-        "label": "Embaixo"
+        "label": "Miniaturas embaixo"
+      },
+      {
+        "value": "grid",
+        "label": "Em grade"
       }
     ],
-    "default": "side",
-    "display": "buttons"
+    "default": "side"
   },
   {
     "id": "product_photo",
@@ -949,6 +984,50 @@
     ],
     "default": "contain",
     "display": "buttons"
+  },
+  {
+    "id": "product_info",
+    "type": "select",
+    "label": "Descrição e detalhes",
+    "group": "Página de produto",
+    "options": [
+      {
+        "value": "accordion",
+        "label": "Em acordeão"
+      },
+      {
+        "value": "tabs",
+        "label": "Em abas"
+      }
+    ],
+    "default": "accordion",
+    "display": "buttons"
+  },
+  {
+    "id": "listing_filters",
+    "type": "select",
+    "label": "Filtros",
+    "group": "Categorias e busca",
+    "options": [
+      {
+        "value": "sidebar",
+        "label": "Na lateral"
+      },
+      {
+        "value": "top",
+        "label": "Numa barra no topo"
+      },
+      {
+        "value": "drawer",
+        "label": "Num painel"
+      },
+      {
+        "value": "hidden",
+        "label": "Esconder"
+      }
+    ],
+    "default": "sidebar",
+    "help": "No celular, os filtros abrem sempre num painel."
   },
   {
     "id": "cart_layout",

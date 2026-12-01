@@ -22,8 +22,9 @@
     "button_weight": 600,
     "header_background": "#1b1310",
     "header_text": "#f2e6d4",
-    "header_layout": "left",
-    "menu_style": "pills",
+    "header_layout": "minimal",
+    "menu_style": "links",
+    "mobile_menu": "full",
     "notice_background": "#e0a24a",
     "notice_text": "#1b1310",
     "footer_background": "#120c0a",
@@ -55,7 +56,10 @@
     "card_discount": "stamp",
     "cart_layout": "modal",
     "footer_style": "band",
-    "product_gallery": "side",
-    "product_photo": "contain"
+    "product_gallery": "grid",
+    "product_photo": "contain",
+    "product_info": "accordion",
+    "listing_filters": "drawer",
+    "header_transparent": true
   }
 }

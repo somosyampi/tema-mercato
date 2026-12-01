@@ -21,10 +21,12 @@ $ yampi theme push -m "Troca o título do banner"
   perguntas frequentes, benefícios, vídeo e faixa animada.
 - Seções de alimentos: receitas, kits e cestas, origem e produtor, como funciona a entrega, selos (orgânico,
   sem glúten, artesanal) e destaque da estação.
-- Configurações globais de cores, fontes, botões, espaçamento e cantos, com dois ou três estilos para o
-  cabeçalho, o menu, o carrinho, o rodapé, o card de produto e a galeria; filtros, banner e categorias têm os
-  seus em cada seção. Os presets Tomate, Oliva e Café combinam esses estilos, e cada seção tem tons de fundo
-  que acompanham o preset.
+- Configurações globais de cores, fontes, botões, espaçamento e cantos, e estilos à escolha: cabeçalho (logo à
+  esquerda, no centro ou mínimo; fixo ao rolar e transparente sobre o banner), menu do celular (gaveta ou tela
+  cheia), sacola (lateral, flutuante ou central), rodapé (colunas, centralizado ou faixa), card (simples, em
+  bloco ou com borda), galeria (miniaturas ao lado, embaixo ou em grade; descrição em acordeão ou abas) e
+  filtros (lateral, barra no topo ou painel). Banner principal e categorias têm os seus estilos na seção. Os
+  presets Tomate, Oliva e Café combinam esses estilos, e cada seção tem tons de fundo que acompanham o preset.
 
 ## Fontes
 

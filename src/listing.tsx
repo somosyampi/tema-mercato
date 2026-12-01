@@ -2,7 +2,7 @@ import { Crumbs } from '@yampi/store-components/crumbs'
 import { FILTERS_ID, FILTERS_LABELS, Filters } from '@yampi/store-components/filters'
 import { prose } from '@yampi/store-components/lib/format'
 import { fill, plural } from '@yampi/store-components/lib/labels'
-import { listingHref, SORTS, type ListingState, type Sort } from '@yampi/store-components/lib/routes'
+import { listingHref, SORTS, toggleFilter, type Facet, type ListingState, type Sort } from '@yampi/store-components/lib/routes'
 import type { Category } from '@yampi/store-components/lib/types'
 import type { ListingPage, Store } from '@yampi/storefront-core/model'
 import type { ReactNode } from 'react'
@@ -65,6 +65,52 @@ function Pagination({ state, pages, href }: { state: ListingState; pages: number
   )
 }
 
+function FilterBar({ facets, state, href }: { facets: Facet[]; state: ListingState; href: (next: ListingState) => string }) {
+  const picked = (facet: Facet) => facet.options.filter((option) => state.filters?.[facet.param]?.includes(option.value))
+  const selected = facets.flatMap((facet) => picked(facet).map((option) => ({ facet, option })))
+
+  return (
+    <div className="filter-bar">
+      {facets.map((facet) => (
+        // O `name` faz os <details> se fecharem uns aos outros, como um menu.
+        <details key={facet.param + facet.label} name="filtro" className="filter-pick">
+          <summary>
+            {facet.label}
+            {picked(facet).length > 0 && <span className="count-badge">{picked(facet).length}</span>}
+          </summary>
+          <ul>
+            {facet.options.map((option) => (
+              <li key={option.value}>
+                <Link href={href(toggleFilter(state, facet.param, option.value))} rel="nofollow" aria-current={state.filters?.[facet.param]?.includes(option.value) ? 'true' : undefined}>
+                  {option.color ? <span className="swatch" style={{ background: option.color }} /> : <span className="check" />}
+                  {option.label}
+                  {option.count !== undefined && <span className="note">{option.count}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+      {selected.length > 0 && (
+        <ul className="filters-selected">
+          {selected.map(({ facet, option }) => (
+            <li key={facet.param + option.value}>
+              <Link href={href(toggleFilter(state, facet.param, option.value))} rel="nofollow" aria-label={`Remover filtro ${option.label}`}>
+                {option.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href={href({ sort_by: state.sort_by, page: 1 })} rel="nofollow" className="filters-clear">
+              Limpar filtros
+            </Link>
+          </li>
+        </ul>
+      )}
+    </div>
+  )
+}
+
 type Props = { store: Store; listing: ListingPage; settings: Settings; globals: Settings; title?: string; empty?: string; after?: ReactNode }
 
 export function ListingView({ store, listing, settings, globals, title = listing.title, empty, after }: Props) {
@@ -73,7 +119,8 @@ export function ListingView({ store, listing, settings, globals, title = listing
   const found = listing.context === 'category' ? findCategory(store.categories, listing.slug) : null
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
-  const shownFacets = settings.filters === 'hidden' ? [] : facets
+  const layout = String(globals.listing_filters ?? 'sidebar')
+  const shownFacets = layout === 'hidden' ? [] : facets
   const filtering = Object.values(state.filters ?? {}).flat().length
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...SORT_ORDER.filter((sort) => settings[`sort_${sort}`]).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const current = sorts.find(([sort]) => sort === state.sort_by)?.[1] ?? 'Destaques'
@@ -81,7 +128,7 @@ export function ListingView({ store, listing, settings, globals, title = listing
   const mobile = Number(settings.columns_mobile) || 2
 
   return (
-    <div className="listing" data-filters={settings.filters} data-align={settings.title_align}>
+    <div className="listing" data-filters={layout} data-align={settings.title_align}>
       <header className="listing-head" data-style={settings.head}>
         {settings.show_breadcrumbs && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={title} siteUrl={listing.siteUrl} />}
         <h1>{title}</h1>
@@ -112,6 +159,7 @@ export function ListingView({ store, listing, settings, globals, title = listing
             {filtering > 0 && <span className="count-badge">{filtering}</span>}
           </button>
         )}
+        {layout === 'top' && shownFacets.length > 0 && <FilterBar facets={shownFacets} state={state} href={href} />}
         <details className="sort">
           <summary>
             Ordenar: <strong>{current}</strong>

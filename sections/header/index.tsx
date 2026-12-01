@@ -9,13 +9,16 @@ import Link from '../../src/shims/link'
 const CART_LABELS = { open_one: 'Abrir sacola, {count} item', open_other: 'Abrir sacola, {count} itens' }
 
 export default function Header({ settings, store, model }: Props) {
-  const { header_layout: layout = 'left', menu_style: menu = 'links', header_sticky: sticky = true, logo_width: width = 152 } = model.settings
+  const { header_layout: layout = 'left', menu_style: menu = 'links', mobile_menu: opened, header_sticky: sticky = true, header_transparent: transparent, logo_width: width = 152 } = model.settings
   const categories = settings.categories !== false ? store.categories : []
   const promotions = settings.promotions ? store.promotions : []
   const links = (settings.links as Settings[]).filter((link) => link.label && link.link)
+  const first = model.page === 'home' ? model.sections[0] : undefined
+  // ponytail: transparente só sobre o banner que abre a página inicial, e ali sem fixar; fixo e transparente pede saber a altura do cabeçalho.
+  const over = transparent === true && first?.type === 'hero' && ['overlay', 'image'].includes(first.settings.layout as string) && (first.settings.banners as unknown[]).length > 0
 
   return (
-    <header className="header" data-layout={layout} data-menu={menu} data-sticky={sticky || undefined}>
+    <header className="header" data-layout={layout} data-menu={layout === 'minimal' ? 'drawer' : menu} data-sticky={(sticky && !over) || undefined} data-over={over || undefined}>
       <div className="bar">
         <button className="icon-button menu-open" popoverTarget="menu" aria-label="Abrir menu">
           <MenuIcon />
@@ -26,7 +29,7 @@ export default function Header({ settings, store, model }: Props) {
           {store.logo_url ? <Image src={store.logo_url} alt={store.name} fill sizes={`${width}px`} loading="eager" /> : store.name}
         </a>
 
-        <nav id="menu" popover="auto" className="menu" aria-label="Menu">
+        <nav id="menu" popover="auto" className="menu" aria-label="Menu" data-full={opened === 'full' || undefined}>
           <p className="menu-head">
             <span>Menu</span>
             <button className="icon-button" popoverTarget="menu" popoverTargetAction="hide" aria-label="Fechar menu">

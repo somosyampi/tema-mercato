@@ -17,7 +17,7 @@
       "Receitas, kits e cestas, origem do produtor e destaque da estação",
       "Selos redondos de orgânico, sem glúten e artesanal",
       "Três estilos prontos: Tomate, Oliva e Café",
-      "Cores, fontes, botões, cabeçalho e cards ajustáveis sem código",
+      "Cabeçalho, menu, sacola, rodapé, cards e galeria com estilos à escolha",
       "Produtos em cardápio, com os preços pontilhados como num menu",
       "Filtros, ordenação e paginação nas categorias e na busca",
       "Página de produto com variações, Pix e as garantias da loja"
@@ -37,7 +37,7 @@
       },
       {
         "src": "catalogo/produto-computador.webp",
-        "alt": "Página de produto no computador, com miniaturas ao lado, etiqueta de preço e numeração"
+        "alt": "Página de produto no estilo Café, escuro, com o cabeçalho mínimo e as fotos em grade"
       },
       {
         "src": "catalogo/produto-celular.webp",
@@ -45,11 +45,11 @@
       },
       {
         "src": "catalogo/categoria-computador.webp",
-        "alt": "Categoria no computador, com a faixa do título, atalhos para as subcategorias e ordenação"
+        "alt": "Coleção no estilo Oliva, com o cabeçalho centralizado, os filtros numa barra no topo e os cards com borda"
       },
       {
-        "src": "catalogo/categoria-celular.webp",
-        "alt": "Categoria no celular"
+        "src": "catalogo/menu-celular.webp",
+        "alt": "Menu do celular em tela cheia, no estilo Café"
       }
     ]
   }

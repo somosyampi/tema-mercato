@@ -7,10 +7,12 @@ import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
 import { Video } from '@yampi/store-components/video'
+import { Fragment, type ReactNode } from 'react'
 import { Icon, type Props, type Settings } from '../../src/shared'
 
 const PHOTO_SIZES = '(min-width: 1000px) 46vw, 100vw'
 const THUMB = { width: 72, height: 72 }
+const TILE = { width: 200, height: 200 }
 const LABELS = { add: 'Adicionar à sacola', choose: 'Escolha: {name}', allInstallments: 'Ver todas as parcelas' }
 const KIT_LABELS = { add: 'Adicionar o kit à sacola' }
 
@@ -18,6 +20,29 @@ export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
   const promises = (settings.promises as Settings[]).filter((item) => item.text)
+  const panels = [
+    product.description && { id: 'descricao', title: 'Descrição', open: settings.description_open === true, body: <Prose html={product.description} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes', open: false, body: <Prose html={product.specifications} /> },
+    settings.show_shipping && {
+      id: 'entrega',
+      title: 'Entrega e trocas',
+      open: false,
+      body: (
+        <div className="prose">
+          <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
+          {store.pages.length > 0 && (
+            <ul>
+              {store.pages.map((page) => (
+                <li key={page.slug}>
+                  <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ),
+    },
+  ].filter(Boolean) as { id: string; title: string; open: boolean; body: ReactNode }[]
 
   return (
     <div className="product-page" data-gallery={model.settings.product_gallery} data-fit={model.settings.product_photo} data-panel={settings.panel}>
@@ -55,7 +80,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         lowStock={settings.low_stock}
         groups={product.groups}
         sizes={PHOTO_SIZES}
-        thumb={THUMB}
+        thumb={model.settings.product_gallery === 'grid' ? TILE : THUMB}
         labels={{ ...LABELS, add: settings.add_label || LABELS.add }}
       >
         {promises.length > 0 && (
@@ -70,31 +95,26 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {product.description && (
-          <Accordion title="Descrição" open={settings.description_open}>
-            <Prose html={product.description} />
-          </Accordion>
-        )}
-        {settings.show_specifications && product.specifications && (
-          <Accordion title="Detalhes">
-            <Prose html={product.specifications} />
-          </Accordion>
-        )}
-        {settings.show_shipping && (
-          <Accordion title="Entrega e trocas">
-            <div className="prose">
-              <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
-              {store.pages.length > 0 && (
-                <ul>
-                  {store.pages.map((page) => (
-                    <li key={page.slug}>
-                      <a href={`/atendimento/${page.slug}`}>{page.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </Accordion>
+        {model.settings.product_info === 'tabs' && panels.length > 1 ? (
+          <div className="tabs">
+            {panels.map((panel, index) => (
+              <Fragment key={panel.id}>
+                <input type="radio" name="informacoes" id={`aba-${panel.id}`} defaultChecked={index === 0} />
+                <label htmlFor={`aba-${panel.id}`}>{panel.title}</label>
+              </Fragment>
+            ))}
+            {panels.map((panel) => (
+              <section key={panel.id} aria-label={panel.title}>
+                {panel.body}
+              </section>
+            ))}
+          </div>
+        ) : (
+          panels.map((panel) => (
+            <Accordion key={panel.id} title={panel.title} open={panel.open}>
+              {panel.body}
+            </Accordion>
+          ))
         )}
       </ProductView>
     </div>
