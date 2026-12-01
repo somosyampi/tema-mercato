@@ -130,8 +130,7 @@ button {
   outline-offset: -3px;
 }
 
-.sr-only,
-.tabs > section > h2 {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2141,6 +2140,10 @@ button {
   gap: 32px 24px;
 }
 
+.spotlight > .products:first-child {
+  grid-template-columns: 1fr;
+}
+
 .spotlight > .products:first-child .card-name {
   font-size: clamp(20px, 2vw, 26px);
 }
@@ -2149,10 +2152,6 @@ button {
   .spotlight {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
-  }
-
-  .spotlight > .products:first-child {
-    grid-template-columns: 1fr;
   }
 
   .spotlight > .products:last-child {
@@ -4342,6 +4341,10 @@ button.gallery-main:enabled {
   padding: clamp(56px, 8vw, 104px) var(--gutter) 0;
 }
 
+.feedback > section + section {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+
 .combos h2,
 .feedback > section > h2 {
   margin-bottom: clamp(20px, 3vw, 36px);
@@ -4516,11 +4519,6 @@ button.gallery-main:enabled {
 .tabs > section {
   flex: 0 0 100%;
   padding-top: clamp(28px, 4vw, 44px);
-}
-
-.tab-reviews:not(:checked) ~ .reviews,
-.tab-questions:not(:checked) ~ .questions {
-  display: none;
 }
 
 .reviews-summary {

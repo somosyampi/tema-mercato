@@ -29,5 +29,5 @@ export default function Image({ src, sizes, fill, priority, quality, unoptimized
   const image = sources(src, sizesOf(sizes, rest.width, fill))
   if (loading === 'eager' || priority) preload(image.src, { as: 'image', imageSrcSet: image.srcSet, imageSizes: image.sizes, fetchPriority })
 
-  return <img decoding="async" loading={loading} fetchPriority={fetchPriority} sizes={image.sizes} srcSet={image.srcSet} src={image.src} style={fill ? { ...FILL, ...style } : style} {...rest} />
+  return <img decoding="async" loading={loading ?? (priority ? 'eager' : 'lazy')} fetchPriority={fetchPriority} sizes={image.sizes} srcSet={image.srcSet} src={image.src} style={fill ? { ...FILL, ...style } : style} {...rest} />
 }

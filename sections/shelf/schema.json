@@ -28,7 +28,7 @@
       "id": "collection",
       "type": "collection",
       "label": "Coleção",
-      "products": 12,
+      "products": 18,
       "group": "Conteúdo",
       "help": "O título vazio vale o nome da coleção."
     },
