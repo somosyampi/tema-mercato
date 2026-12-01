@@ -1,33 +1,41 @@
-# tema-eleganzio
+# tema-mercato
 
-O Eleganzio é um tema da vitrine nova da Yampi. A plataforma da Yampi monta o modelo de cada página com o
-núcleo (`@yampi/storefront-core`), e o tema só devolve o HTML. O [README](README.md) explica o uso; este
-arquivo, como trabalhar no tema.
+O Mercato é um tema da vitrine nova da Yampi, para lojas de alimentos. A plataforma da Yampi monta o modelo de
+cada página com o núcleo (`@yampi/storefront-core`), e o tema só devolve o HTML. O [README](README.md) explica o
+uso; este arquivo, como trabalhar no tema.
 
 ## Onde fica cada coisa
 
 - `theme.json`: nome, versão (semver), os hosts externos que as seções usam e o `catalog`, com o que o catálogo de
   temas mostra: descrição, destaques, novidades da versão, imagens de `public/catalogo/` e a loja de demonstração.
-- `config/`: as configurações globais (`settings_schema.json`) e os presets.
+- `config/`: as configurações globais (`settings_schema.json`) e os presets (Tomate, Oliva e Café).
 - `sections/<nome>/`: o `schema.json`, que é o que o editor mostra, e o `index.tsx`, com o HTML da seção, que
-  recebe as `SectionProps` do núcleo. Seção ainda sem `index.tsx` sai do `switch` do `src/page.tsx` até migrar.
+  recebe as `SectionProps` do núcleo. Toda seção tem o seu `index.tsx`, inclusive cabeçalho, rodapé e as das
+  páginas de produto, vitrine e busca.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
-- `src/`: o Worker (`index.tsx`), a montagem da página (`page.tsx`), o código do navegador e as ilhas
-  (`client.tsx`), o que mais de uma seção usa (`shared.tsx`) e os substitutos de `next/*` (`shims/`).
-- `styles/`: um CSS só, com os tokens em `:root`.
-- `public/`: fontes e imagens, servidas em `/_yampi/tema/`.
+- `src/`:
+  - `index.tsx`, o Worker, que também pré-carrega as fontes escolhidas para títulos e texto;
+  - `page.tsx`, a moldura da página;
+  - `shared.tsx`, o que as seções dividem: `Block` (fundo, tom e espaçamento), `Heading`, `Actions`, `Stamp` (o
+    selo redondo com texto girando) e as imagens;
+  - `card.tsx`, o card de produto e a grade; `listing.tsx`, a vitrine e a busca;
+  - `icons.ts`, os ícones de traço; `client.tsx` e `island.tsx`, as ilhas; `shims/`, os substitutos de `next/*`.
+- `styles/`: `fonts.css`, com as fontes, e `theme.css`, um CSS só, com os tokens em `:root`.
+- `public/`: fontes, ícones (os SVGs que o editor mostra nas opções) e imagens, servidos em `/_yampi/tema/`.
 
 ## Regras
 
 1. **O tema só desenha.** Recebe o modelo pronto e devolve HTML; não busca dados nem chama API. Os valores
    de cada loja vêm do editor, pela API, e nunca moram no tema.
 2. **O HTML de cada seção mora na pasta dela.** Do `@yampi/store-components`, use só as peças de comportamento
-   (preço, card de produto, carrinho, variação, `https`), não seções inteiras.
+   (preço, carrinho, variação, filtros, busca, `https`), não seções inteiras.
 3. **Só quatro pacotes:** `react`, `react-dom`, `@yampi/store-components` e `@yampi/storefront-core`, além dos
    arquivos do tema. O build roda sem rede, com as versões que a plataforma escolhe, e recusa qualquer outro
    import.
-4. **JavaScript no navegador só onde HTML e CSS não chegam.** Uma ilha é um componente `'use client'`,
-   exportado pelo nome, com duas pontas que usam o mesmo nome:
+4. **JavaScript no navegador só onde HTML e CSS não chegam.** Menu, filtros e sacola são popover e `<dialog>`;
+   ordenação e paginação são links; carrosséis são `scroll-snap`; animações são CSS e respeitam
+   `prefers-reduced-motion`. Uma ilha é um componente `'use client'`, exportado pelo nome, com duas pontas que
+   usam o mesmo nome:
    - no servidor, ele é desenhado dentro do `island()` do `src/island.tsx`, que põe o marcador `yampi-island`
      com o nome e as props;
    - no navegador, o `src/client.tsx` o registra no `ISLANDS`.
@@ -36,16 +44,21 @@ arquivo, como trabalhar no tema.
 5. **O `schema.json` é o contrato com o editor e com a API.** Patch e minor só acrescentam campos, com valor
    padrão. Renomear, trocar o tipo ou tirar um campo ou uma seção é versão major e pede migração da configuração
    das lojas.
-6. **Host externo** (imagem, iframe) que uma seção usa é declarado em `hosts`, no `theme.json`, e o build
+6. **Cor de seção é tom, não cor fixa.** As seções usam o campo `tone` (superfície, acento, destaque,
+   invertido), que segue as cores globais e os presets; `Personalizado` é a saída para uma cor da loja.
+7. **Ícone novo vai nos dois lugares:** o traçado em `src/icons.ts` e o SVG em `public/icons/`, que o editor
+   mostra nas listas de ícones dos schemas.
+8. **Host externo** (imagem, iframe) que uma seção usa é declarado em `hosts`, no `theme.json`, e o build
    confere o formato.
-7. **Um CSS só,** sem framework: cada regra pesa em todas as páginas.
+9. **Um CSS só,** sem framework: cada regra pesa em todas as páginas.
 
 ## Antes de dar por pronto
 
 - `npm run build`: valida o contrato e compila.
-- Confira no navegador as páginas que a mudança toca, pelo conteúdo, na prévia de uma loja de teste: o
-  `yampi theme push` devolve o link.
-- Numa migração de seção, o HTML tem de sair igual ao de antes, página por página.
+- Confira no navegador as páginas que a mudança toca, pelo conteúdo, em 390, 768 e 1440 px de largura e nos
+  três presets, na prévia de uma loja de teste: o `yampi theme push` devolve o link.
+- Seção que depende de dados da loja (banners, coleção, produtos, avaliações) mostra um exemplo na prévia do
+  editor e some na loja enquanto não tem o que mostrar.
 
 ## Publicação
 

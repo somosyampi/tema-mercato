@@ -1,11 +1,12 @@
-# Eleganzio
+# Mercato
 
-Tema de moda da vitrine nova da Yampi: as seções, os modelos de página e os componentes que desenham as
-páginas da loja.
+Tema da vitrine nova da Yampi para lojas de alimentos, empórios, cafés e bebidas: as seções, os modelos de
+página e os componentes que desenham as páginas da loja. Tons quentes, etiquetas com cara de rótulo, selos
+redondos e uma serifada com personalidade.
 
 ## Usar numa loja
 
-Instale o Eleganzio pela página Temas do painel da Yampi. O código do tema instalado se edita no editor de
+Instale o Mercato pela página Temas do painel da Yampi. O código do tema instalado se edita no editor de
 código do painel ou pela [Yampi CLI](https://github.com/somosyampi/yampi-cli):
 
 ```console
@@ -13,9 +14,28 @@ $ yampi theme pull --store minhaloja --installation <id>
 $ yampi theme push -m "Troca o título do banner"
 ```
 
+## O que traz
+
+- Seções de loja: banner principal, banners promocionais, carrossel de imagens, vitrine de coleção, produtos
+  em destaque (em grade, cardápio ou um em destaque), categorias, imagem com texto, texto, depoimentos,
+  perguntas frequentes, benefícios, vídeo e faixa animada.
+- Seções de alimentos: receitas, kits e cestas, origem e produtor, como funciona a entrega, selos (orgânico,
+  sem glúten, artesanal) e destaque da estação.
+- Configurações globais de cores, fontes, botões, cabeçalho, cards de produto, espaçamento e cantos, e três
+  presets: Tomate, Oliva e Café. Cada seção tem tons de fundo que acompanham o preset.
+
+## Fontes
+
+Do Google Fonts, com a licença SIL Open Font License, servidas pelo próprio tema (`public/fonts/`, só os
+subconjuntos latino e latino estendido):
+
+- [Fraunces](https://fonts.google.com/specimen/Fraunces), variável, com itálico;
+- [Young Serif](https://fonts.google.com/specimen/Young+Serif);
+- [Rubik](https://fonts.google.com/specimen/Rubik), variável.
+
 ## Estrutura
 
-- `theme.json`: nome, versão e os hosts externos que as seções usam.
+- `theme.json`: nome, versão, os hosts externos que as seções usam e o que o catálogo de temas mostra.
 - `config/`: as configurações globais e os presets.
 - `sections/<nome>/`: o `schema.json`, que o editor mostra, e o `index.tsx`, com o HTML da seção.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
