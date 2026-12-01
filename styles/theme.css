@@ -1823,7 +1823,7 @@ button {
 
 @media (min-width: 700px) {
   .products {
-    grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns-tablet, 3), minmax(0, 1fr));
     gap: 40px 20px;
   }
 }
@@ -1870,6 +1870,11 @@ button {
 
 .products[data-fit='contain'] .card-media img {
   padding: 8%;
+}
+
+.card-media .example {
+  padding: 0;
+  object-fit: cover;
 }
 
 .card-alt {
@@ -2980,11 +2985,15 @@ a.recipe-link:hover h3 {
 
 @media (max-width: 699px) {
   .seals {
-    grid-template-columns: repeat(min(var(--count, 3), 3), minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px 10px;
   }
 
-  .seals[data-count='4'] {
+  .seals[data-count='1'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seals:is([data-count='2'], [data-count='4']) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3544,7 +3553,7 @@ a[aria-current] .swatch {
   }
 
   .listing[data-filters='sidebar'] .listing-body:has(> .filters) .products {
-    grid-template-columns: repeat(min(var(--columns, 4), 3), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns-tablet, 3), minmax(0, 1fr));
   }
 }
 

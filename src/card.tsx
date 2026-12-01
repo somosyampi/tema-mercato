@@ -93,7 +93,7 @@ export function Products({ products, options, columns = 4, mobile = 2, layout = 
       data-align={options.align}
       data-discount={options.discount}
       data-fit={options.fit}
-      style={{ '--columns': columns, '--columns-mobile': mobile } as CSSProperties}
+      style={{ '--columns': columns, '--columns-tablet': Math.min(columns, 3), '--columns-mobile': mobile } as CSSProperties}
     >
       {products.map((product, index) => (
         <ProductCard key={product.id} product={product} options={options} sizes={sizes} eager={index < eager} />
