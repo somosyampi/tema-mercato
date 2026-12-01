@@ -82,7 +82,7 @@
       "label": "Círculo decorativo",
       "default": true,
       "group": "Layout",
-      "help": "Sem banner, um círculo na cor de destaque ao lado do título."
+      "help": "Só aparece quando o banner principal não tem banners e mostra só o texto: um círculo na cor de destaque ao lado do título."
     },
     {
       "id": "layout",

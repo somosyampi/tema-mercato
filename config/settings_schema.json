@@ -290,7 +290,7 @@
     "label": "Transparente sobre o banner principal",
     "group": "Cabeçalho",
     "default": false,
-    "help": "Na página inicial que começa pelo banner principal com a imagem de fundo. Ali o cabeçalho rola com a página."
+    "help": "Só vale na página inicial que abre com o banner principal em “Sobre a imagem” ou “Só a imagem”, com banners. Ali o cabeçalho não fica fixo."
   },
   {
     "id": "notice_background",

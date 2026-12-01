@@ -1,6 +1,6 @@
 {
   "name": "Mercato",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "model": 2,
   "hosts": {
     "frame": [
@@ -23,7 +23,7 @@
       "Página de produto com variações, Pix e as garantias da loja"
     ],
     "changes": [
-      "Primeira versão do tema."
+      "O cabeçalho transparente e o círculo decorativo do banner principal dizem, na ajuda, quando fazem efeito."
     ],
     "demo": "https://tema-mercato.yampi-store.com",
     "images": [
