@@ -1,0 +1,238 @@
+{
+  "name": "Perguntas frequentes",
+  "icon": "comment",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Dúvidas",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Perguntas frequentes",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Não achou o que procurava? Fale com a gente pelo WhatsApp.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Perguntas",
+      "max": 20,
+      "fields": [
+        {
+          "id": "question",
+          "type": "text",
+          "label": "Pergunta"
+        },
+        {
+          "id": "answer",
+          "type": "richtext",
+          "label": "Resposta"
+        }
+      ],
+      "default": [
+        {
+          "question": "Como os produtos frescos chegam até mim?",
+          "answer": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Queijos, frios e congelados viajam em caixa térmica com gelo reciclável, e a entrega sai no mesmo dia da separação."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Qual é a validade dos produtos?",
+          "answer": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Cada produto traz a validade na página e no rótulo. Os artesanais têm validade mais curta, e por isso enviamos sempre os lotes mais novos."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Vocês montam cestas para presente?",
+          "answer": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Sim. Escolha uma das nossas cestas ou monte a sua; dá para deixar um cartão com recado no pedido."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "E se o produto chegar avariado?",
+          "answer": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Fale com a gente em até 7 dias, com uma foto do produto, e enviamos outro ou devolvemos o valor."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Disposição",
+      "options": [
+        {
+          "value": "split",
+          "label": "Título ao lado"
+        },
+        {
+          "value": "stacked",
+          "label": "Título em cima"
+        }
+      ],
+      "default": "split",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "open_first",
+      "type": "boolean",
+      "label": "Primeira resposta aberta",
+      "default": true,
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}

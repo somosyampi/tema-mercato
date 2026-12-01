@@ -1,0 +1,208 @@
+{
+  "name": "Destaque da estação",
+  "icon": "image-banner-marketing",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "image",
+      "type": "image",
+      "label": "Imagem",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "season",
+      "type": "text",
+      "label": "Estação",
+      "default": "Outono",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "until",
+      "type": "text",
+      "label": "Disponibilidade",
+      "default": "Só até o fim de junho",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Da estação",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Chegou a safra\ndos cogumelos frescos",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Shiitake, shimeji e paris colhidos na semana, direto de produtores da serra.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": "Produtos",
+      "max": 4,
+      "group": "Conteúdo"
+    },
+    {
+      "id": "collection",
+      "type": "collection",
+      "label": "Ou uma coleção",
+      "products": 4,
+      "group": "Conteúdo",
+      "help": "Sem produtos escolhidos, entram os da coleção."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "default": "Aproveitar a safra",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "media_side",
+      "type": "select",
+      "label": "Imagem",
+      "options": [
+        {
+          "value": "left",
+          "label": "À esquerda"
+        },
+        {
+          "value": "right",
+          "label": "À direita"
+        }
+      ],
+      "default": "right",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "inverse",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "card",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}

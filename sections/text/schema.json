@@ -1,0 +1,236 @@
+{
+  "name": "Texto",
+  "icon": "text-cta",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Comida boa tem história",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Use este espaço para contar a origem da sua marca, explicar como funcionam as entregas ou dar um recado aos seus clientes."
+            }
+          ]
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "default": "",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta2_label",
+      "type": "text",
+      "label": "Segundo botão: texto",
+      "default": "",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta2_link",
+      "type": "url",
+      "label": "Segundo botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho do título",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "width",
+      "type": "select",
+      "label": "Largura",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "Estreita"
+        },
+        {
+          "value": "wide",
+          "label": "Larga"
+        }
+      ],
+      "default": "narrow",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "center",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}

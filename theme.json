@@ -1,0 +1,56 @@
+{
+  "name": "Mercato",
+  "version": "1.0.1",
+  "model": 2,
+  "hosts": {
+    "frame": [
+      "https://www.youtube-nocookie.com"
+    ],
+    "img": [
+      "https://i.ytimg.com"
+    ]
+  },
+  "catalog": {
+    "description": "Um tema quente e apetitoso para empórios, mercearias finas, cafés e lojas de bebidas. Etiquetas com cara de rótulo, selos redondos e seções feitas para alimentos: receitas, kits e cestas, origem do produtor, entrega e destaque da estação.",
+    "highlights": [
+      "Feito para empórios, cafés, vinhos e alimentos artesanais",
+      "Receitas, kits e cestas, origem do produtor e destaque da estação",
+      "Selos redondos de orgânico, sem glúten e artesanal",
+      "Três estilos prontos: Tomate, Oliva e Café",
+      "Cabeçalho, menu, sacola, rodapé, cards e galeria com estilos à escolha",
+      "Produtos em cardápio, com os preços pontilhados como num menu",
+      "Filtros, ordenação e paginação nas categorias e na busca",
+      "Página de produto com variações, Pix e as garantias da loja"
+    ],
+    "changes": [
+      "O cabeçalho transparente e o círculo decorativo do banner principal dizem, na ajuda, quando fazem efeito."
+    ],
+    "demo": "https://tema-mercato.yampi-store.com",
+    "images": [
+      {
+        "src": "catalogo/inicio-computador.webp",
+        "alt": "Página inicial no computador, com o banner de texto, o selo giratório e a faixa animada"
+      },
+      {
+        "src": "catalogo/inicio-celular.webp",
+        "alt": "Página inicial no celular"
+      },
+      {
+        "src": "catalogo/produto-computador.webp",
+        "alt": "Página de produto no estilo Café, escuro, com o cabeçalho mínimo e as fotos em grade"
+      },
+      {
+        "src": "catalogo/produto-celular.webp",
+        "alt": "Página de produto no celular, com a barra de compra fixa"
+      },
+      {
+        "src": "catalogo/categoria-computador.webp",
+        "alt": "Coleção no estilo Oliva, com o cabeçalho centralizado, os filtros numa barra no topo e os cards com borda"
+      },
+      {
+        "src": "catalogo/menu-celular.webp",
+        "alt": "Menu do celular em tela cheia, no estilo Café"
+      }
+    ]
+  }
+}

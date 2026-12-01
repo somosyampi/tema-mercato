@@ -1,0 +1,35 @@
+{
+  "name": "Barra de contato",
+  "icon": "phone",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "limit": 1,
+  "settings": [
+    {
+      "id": "whatsapp",
+      "type": "boolean",
+      "label": "WhatsApp",
+      "default": true,
+      "help": "Os números vêm dos dados da loja."
+    },
+    {
+      "id": "phone",
+      "type": "boolean",
+      "label": "Telefone",
+      "default": false
+    },
+    {
+      "id": "hours",
+      "type": "text",
+      "label": "Horário de atendimento",
+      "default": "Seg. a sáb., das 8h às 18h"
+    },
+    {
+      "id": "tracking",
+      "type": "url",
+      "label": "Link de rastreio do pedido"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Conteúdo",
+  "icon": "document-lines",
+  "pages": [
+    "page"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "width",
+      "type": "select",
+      "label": "Largura do texto",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "Estreita"
+        },
+        {
+          "value": "wide",
+          "label": "Larga"
+        }
+      ],
+      "default": "narrow",
+      "display": "buttons"
+    }
+  ]
+}

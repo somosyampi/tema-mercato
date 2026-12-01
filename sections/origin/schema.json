@@ -1,0 +1,239 @@
+{
+  "name": "Origem e produtor",
+  "icon": "text-banners",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "image",
+      "type": "image",
+      "label": "Foto do produtor",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Do produtor à sua mesa",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Sítio Santa Luzia",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Na serra, a família Andrade cuida das vacas, do pasto e da cura de cada queijo há três gerações. O leite cru vira queijo no mesmo dia, e a maturação acontece em prateleiras de madeira."
+            }
+          ]
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "quote",
+      "type": "textarea",
+      "label": "Citação",
+      "default": "A pressa não combina com queijo bom.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "author",
+      "type": "text",
+      "label": "Autor da citação",
+      "default": "Seu Zé Andrade, produtor",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "facts",
+      "type": "list",
+      "label": "Ficha do produtor",
+      "max": 6,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Rótulo"
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "Valor"
+        }
+      ],
+      "default": [
+        {
+          "label": "Região",
+          "value": "Serra da Canastra, MG"
+        },
+        {
+          "label": "Altitude",
+          "value": "1.100 m"
+        },
+        {
+          "label": "Produção",
+          "value": "Leite cru, cura natural"
+        },
+        {
+          "label": "Desde",
+          "value": "1987"
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "default": "Conheça os produtos",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "default": "/",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "media_side",
+      "type": "select",
+      "label": "Foto",
+      "options": [
+        {
+          "value": "left",
+          "label": "À esquerda"
+        },
+        {
+          "value": "right",
+          "label": "À direita"
+        }
+      ],
+      "default": "left",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "surface",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}

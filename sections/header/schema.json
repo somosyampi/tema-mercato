@@ -1,0 +1,67 @@
+{
+  "name": "Cabeçalho",
+  "icon": "header",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "categories",
+      "type": "boolean",
+      "label": "Categorias da loja",
+      "default": true,
+      "group": "Menu"
+    },
+    {
+      "id": "promotions",
+      "type": "boolean",
+      "label": "Promoções",
+      "default": true,
+      "group": "Menu"
+    },
+    {
+      "id": "links",
+      "type": "list",
+      "label": "Links extras",
+      "max": 6,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        }
+      ],
+      "default": [],
+      "help": "Páginas como Receitas ou Sobre nós, depois das categorias.",
+      "group": "Menu"
+    },
+    {
+      "id": "search_placeholder",
+      "type": "text",
+      "label": "Texto do campo",
+      "default": "Buscar queijos, cafés, vinhos…",
+      "group": "Busca"
+    },
+    {
+      "id": "search_complete",
+      "type": "boolean",
+      "label": "Sugestões enquanto digita",
+      "default": true,
+      "group": "Busca"
+    },
+    {
+      "id": "search_popular",
+      "type": "boolean",
+      "label": "Mais buscados ao clicar no campo",
+      "default": true,
+      "group": "Busca"
+    }
+  ]
+}

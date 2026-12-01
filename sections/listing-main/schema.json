@@ -1,0 +1,131 @@
+{
+  "name": "Vitrine",
+  "icon": "collections-grid",
+  "pages": [
+    "listing"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "head",
+      "type": "select",
+      "label": "Estilo do topo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa colorida"
+        },
+        {
+          "value": "plain",
+          "label": "Simples"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "group": "Topo"
+    },
+    {
+      "id": "title_align",
+      "type": "select",
+      "label": "Alinhamento do título",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left",
+      "display": "buttons",
+      "group": "Topo"
+    },
+    {
+      "id": "show_breadcrumbs",
+      "type": "boolean",
+      "label": "Trilha de navegação",
+      "default": true,
+      "group": "Topo"
+    },
+    {
+      "id": "show_count",
+      "type": "boolean",
+      "label": "Quantidade de produtos",
+      "default": true,
+      "group": "Topo"
+    },
+    {
+      "id": "show_subcategories",
+      "type": "boolean",
+      "label": "Atalhos para as subcategorias",
+      "default": true,
+      "help": "Nas páginas de categoria que têm subcategorias.",
+      "group": "Topo"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Produtos por linha no computador",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "group": "Produtos"
+    },
+    {
+      "id": "columns_mobile",
+      "type": "number",
+      "label": "Produtos por linha no celular",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 2,
+      "group": "Produtos"
+    },
+    {
+      "id": "sort_best_sellers",
+      "type": "boolean",
+      "label": "Mais vendidos",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_newest",
+      "type": "boolean",
+      "label": "Novidades",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_rating",
+      "type": "boolean",
+      "label": "Melhor avaliação",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_lowest_price",
+      "type": "boolean",
+      "label": "Menor preço",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_highest_price",
+      "type": "boolean",
+      "label": "Maior preço",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "show_description",
+      "type": "boolean",
+      "label": "Descrição da categoria ou coleção",
+      "default": true,
+      "help": "No fim da primeira página.",
+      "group": "Descrição"
+    }
+  ]
+}

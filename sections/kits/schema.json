@@ -1,0 +1,244 @@
+{
+  "name": "Kits e cestas",
+  "icon": "shirts-plus",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "default": "Para presentear",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "default": "Kits e cestas montados com carinho",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "default": "Combinações prontas para o café da manhã, o happy hour ou um presente especial.",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Kits",
+      "max": 6,
+      "fields": [
+        {
+          "id": "product",
+          "type": "product",
+          "label": "Produto",
+          "help": "O nome, a foto, o preço e o link vêm dele."
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome",
+          "help": "Vazio, vale o nome do produto."
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Foto",
+          "help": "Vazio, vale a foto do produto."
+        },
+        {
+          "id": "tag",
+          "type": "text",
+          "label": "Etiqueta"
+        },
+        {
+          "id": "contents",
+          "type": "textarea",
+          "label": "O que vem no kit",
+          "help": "Um item por linha."
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link",
+          "help": "Para o kit sem produto escolhido."
+        }
+      ],
+      "default": [
+        {
+          "name": "Cesta café da manhã",
+          "tag": "Mais pedida",
+          "contents": "Café especial torra média\nGeleia de frutas vermelhas\nBiscoito amanteigado\nMel silvestre"
+        },
+        {
+          "name": "Kit queijos e vinho",
+          "tag": "Para dois",
+          "contents": "Queijo canastra meia-cura\nVinho tinto seco\nGoiabada cascão\nTorradinhas de alecrim"
+        },
+        {
+          "name": "Caixa doce de Minas",
+          "tag": "Presente",
+          "contents": "Doce de leite em tablete\nPé de moleque\nBananada\nCocada cremosa"
+        }
+      ],
+      "group": "Conteúdo"
+    },
+    {
+      "id": "button",
+      "type": "text",
+      "label": "Texto do botão dos kits",
+      "default": "Ver o kit",
+      "group": "Conteúdo"
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Disposição",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Cards"
+        },
+        {
+          "value": "rows",
+          "label": "Em linhas"
+        }
+      ],
+      "default": "cards",
+      "display": "buttons",
+      "group": "Layout"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Fundo",
+      "options": [
+        {
+          "value": "none",
+          "label": "Da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "highlight",
+          "label": "Destaque"
+        },
+        {
+          "value": "inverse",
+          "label": "Invertido"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizado"
+        }
+      ],
+      "default": "none",
+      "help": "Os tons seguem as cores do tema; Personalizado usa as duas cores abaixo.",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Formato do fundo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa inteira"
+        },
+        {
+          "value": "card",
+          "label": "Bloco arredondado"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "visible_if": {
+        "tone": [
+          "surface",
+          "accent",
+          "highlight",
+          "inverse",
+          "custom"
+        ]
+      },
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "padding",
+      "type": "select",
+      "label": "Espaçamento",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento do título",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left",
+      "display": "buttons",
+      "group": "Cores e espaço"
+    }
+  ]
+}

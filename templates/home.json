@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero"
+    },
+    {
+      "id": "faixa",
+      "type": "ticker"
+    },
+    {
+      "id": "categorias",
+      "type": "categories"
+    },
+    {
+      "id": "vitrine",
+      "type": "shelf"
+    },
+    {
+      "id": "estacao",
+      "type": "seasonal"
+    },
+    {
+      "id": "selos",
+      "type": "badges"
+    },
+    {
+      "id": "kits",
+      "type": "kits"
+    },
+    {
+      "id": "produtor",
+      "type": "origin"
+    },
+    {
+      "id": "receitas",
+      "type": "recipes"
+    },
+    {
+      "id": "entrega",
+      "type": "delivery"
+    },
+    {
+      "id": "depoimentos",
+      "type": "testimonials"
+    },
+    {
+      "id": "duvidas",
+      "type": "faq"
+    }
+  ]
+}
