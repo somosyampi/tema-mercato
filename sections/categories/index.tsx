@@ -1,7 +1,7 @@
 import { https } from '@yampi/store-components/lib/home'
 import type { CategoryValue, ImageValue, Store } from '@yampi/storefront-core/model'
 import type { CSSProperties } from 'react'
-import { Block, Heading, type Props } from '../../src/shared'
+import { Block, Heading, Hint, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
 
 type Tile = { id: number; name: string; href: string; cover: string | null }
@@ -13,8 +13,11 @@ function tiles(store: Store, items: { category: CategoryValue | null; image: Ima
   return shown.map(({ id, name, slug, cover }) => ({ id, name, href: `/${slug}`, cover: cover ? https(cover) : null }))
 }
 
-export default function Categories({ id, settings, store }: Props) {
-  const found = tiles(store, settings.items)
+const EXAMPLES: Tile[] = ['Queijos', 'Cafés', 'Vinhos', 'Azeites', 'Doces', 'Pães'].map((name, index) => ({ id: -1 - index, name, href: '#', cover: null }))
+
+export default function Categories({ id, settings, store, preview }: Props) {
+  const real = tiles(store, settings.items)
+  const found = real.length || !preview ? real : EXAMPLES
   if (!found.length) return null
   const columns = Number(settings.columns) || 6
 
@@ -37,6 +40,7 @@ export default function Categories({ id, settings, store }: Props) {
           </li>
         ))}
       </ul>
+      {!real.length && <Hint>Cadastre as categorias da loja ou escolha as que aparecem aqui.</Hint>}
     </Block>
   )
 }

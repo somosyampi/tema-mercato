@@ -12,7 +12,7 @@ export default function Badges({ id, settings }: Props) {
         {items.map((item, index) => (
           <li key={index}>
             {stamp ? (
-              <Stamp id={`${id}-selo-${index + 1}`} text={item.label} icon={item.icon} spin={settings.spin} className="stamp seal" />
+              <Stamp id={`${id}-selo-${index + 1}`} text={item.label} icon={item.icon} spin={settings.spin} decorative className="stamp seal" />
             ) : (
               <span className="seal-icon">
                 <Icon name={item.icon} />

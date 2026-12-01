@@ -101,13 +101,13 @@ export function Actions({ settings, storeUrl, prefixes = ['cta', 'cta2'] }: { se
   )
 }
 
-export function Stamp({ id, text, icon, label, spin, className = 'stamp' }: { id: string; text: string; icon?: string; label?: string; spin?: boolean; className?: string }) {
+export function Stamp({ id, text, icon, spin, decorative, className = 'stamp' }: { id: string; text: string; icon?: string; spin?: boolean; decorative?: boolean; className?: string }) {
   const ring = text.trim().endsWith('•') ? `${text.trim()} ` : `${text.trim()} • `
   const repeat = Math.max(1, Math.round(34 / ring.length))
   const size = Math.min(9.5, 238 / (ring.length * repeat * 0.68))
 
   return (
-    <span className={className} data-spin={spin || undefined}>
+    <span className={className} data-spin={spin || undefined} aria-hidden={decorative || undefined}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <path id={id} d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none" />
         <text style={{ fontSize: `${size.toFixed(2)}px` }}>
@@ -117,7 +117,7 @@ export function Stamp({ id, text, icon, label, spin, className = 'stamp' }: { id
         </text>
       </svg>
       {icon && <Icon name={icon} className="stamp-icon" />}
-      {label && <span className="stamp-label">{label}</span>}
+      <span className="sr-only">{text}</span>
     </span>
   )
 }

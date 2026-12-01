@@ -61,6 +61,7 @@ export default function Featured({ id, settings, store, model, preview }: Props)
 
   const [first, ...others] = products
   const rest = others.slice(0, others.length >= 4 ? 4 : 2)
+  const more = others.slice(rest.length)
 
   return (
     <Block settings={settings} name="featured" labelledBy={`${id}-title`}>
@@ -77,6 +78,7 @@ export default function Featured({ id, settings, store, model, preview }: Props)
       ) : (
         <Products products={products} options={options} columns={columns} />
       )}
+      {settings.layout === 'spotlight' && more.length > 0 && <Products products={more} options={options} columns={columns} />}
       <Actions settings={settings} storeUrl={store.base_url} prefixes={['cta']} />
     </Block>
   )

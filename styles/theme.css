@@ -1546,7 +1546,15 @@ yampi-section:has(> .header[data-over]) ~ main > yampi-section:first-of-type {
 }
 
 .ticker-track[data-speed='still'] {
+  width: auto;
   animation: none;
+}
+
+.ticker-track[data-speed='still'] ul {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  justify-content: center;
 }
 
 .ticker-track:hover {
@@ -1607,7 +1615,19 @@ yampi-section:has(> .header[data-over]) ~ main > yampi-section:first-of-type {
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track {
+    width: auto;
     animation: none;
+  }
+
+  .ticker-track ul {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    justify-content: center;
+  }
+
+  .ticker-track :is(ul + ul, [data-copy]) {
+    display: none;
   }
 }
 
@@ -2205,6 +2225,10 @@ yampi-section:has(> .header[data-over]) ~ main > yampi-section:first-of-type {
 
 .spotlight > .products:first-child {
   grid-template-columns: 1fr;
+}
+
+.spotlight + .products {
+  margin-top: 32px;
 }
 
 .spotlight > .products:first-child .card-name {
