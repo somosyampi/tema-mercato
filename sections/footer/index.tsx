@@ -14,7 +14,7 @@ const NETWORKS: [string, string][] = [
 
 const cnpj = (digits: string) => digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5')
 
-export default function Footer({ settings, store }: Props) {
+export default function Footer({ settings, store, model }: Props) {
   const { company } = store
   const about = settings.about || store.description
   const whatsapp = settings.whatsapp && company.whatsapp?.number ? company.whatsapp : null
@@ -25,7 +25,7 @@ export default function Footer({ settings, store }: Props) {
   const legal = [company.razao_social, company.cnpj && `CNPJ ${cnpj(company.cnpj)}`].filter(Boolean).join(' · ')
 
   return (
-    <footer className="footer">
+    <footer className="footer" data-style={model.settings.footer_style}>
       <div className="footer-grid">
         <div className="footer-brand">
           <a href="/" className="footer-logo">

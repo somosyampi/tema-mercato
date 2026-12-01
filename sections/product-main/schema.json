@@ -7,42 +7,6 @@
   "static": true,
   "settings": [
     {
-      "id": "gallery",
-      "type": "select",
-      "label": "Miniaturas",
-      "options": [
-        {
-          "value": "side",
-          "label": "Ao lado"
-        },
-        {
-          "value": "below",
-          "label": "Embaixo"
-        }
-      ],
-      "default": "side",
-      "display": "buttons",
-      "group": "Fotos"
-    },
-    {
-      "id": "photo_fit",
-      "type": "select",
-      "label": "Ajuste da foto",
-      "options": [
-        {
-          "value": "contain",
-          "label": "Inteira"
-        },
-        {
-          "value": "cover",
-          "label": "Preenchendo"
-        }
-      ],
-      "default": "contain",
-      "display": "buttons",
-      "group": "Fotos"
-    },
-    {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",

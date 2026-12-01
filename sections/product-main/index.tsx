@@ -20,7 +20,7 @@ export default function ProductMain({ settings, store, model }: Props) {
   const promises = (settings.promises as Settings[]).filter((item) => item.text)
 
   return (
-    <div className="product-page" data-gallery={settings.gallery} data-fit={settings.photo_fit} data-panel={settings.panel}>
+    <div className="product-page" data-gallery={model.settings.product_gallery} data-fit={model.settings.product_photo} data-panel={settings.panel}>
       <JsonLd
         data={productSchema({
           id: product.id,

@@ -293,6 +293,29 @@
     "css": "--footer-text"
   },
   {
+    "id": "footer_style",
+    "type": "select",
+    "label": "Estilo",
+    "group": "Rodapé",
+    "options": [
+      {
+        "value": "columns",
+        "label": "Colunas"
+      },
+      {
+        "value": "centered",
+        "label": "Centralizado"
+      },
+      {
+        "value": "band",
+        "label": "Faixa"
+      }
+    ],
+    "default": "columns",
+    "display": "buttons",
+    "help": "Faixa junta tudo em poucas linhas, para lojas com menos links."
+  },
+  {
     "id": "logo_width",
     "type": "number",
     "label": "Largura do logo (px)",
@@ -892,6 +915,42 @@
     "help": "O botão que adiciona à sacola sem abrir a página do produto."
   },
   {
+    "id": "product_gallery",
+    "type": "select",
+    "label": "Miniaturas das fotos",
+    "group": "Página de produto",
+    "options": [
+      {
+        "value": "side",
+        "label": "Ao lado"
+      },
+      {
+        "value": "below",
+        "label": "Embaixo"
+      }
+    ],
+    "default": "side",
+    "display": "buttons"
+  },
+  {
+    "id": "product_photo",
+    "type": "select",
+    "label": "Ajuste da foto",
+    "group": "Página de produto",
+    "options": [
+      {
+        "value": "contain",
+        "label": "Inteira"
+      },
+      {
+        "value": "cover",
+        "label": "Preenchendo"
+      }
+    ],
+    "default": "contain",
+    "display": "buttons"
+  },
+  {
     "id": "cart_layout",
     "type": "select",
     "label": "Formato",
@@ -904,11 +963,15 @@
       {
         "value": "dropdown",
         "label": "Flutuante"
+      },
+      {
+        "value": "modal",
+        "label": "Central"
       }
     ],
     "default": "drawer",
     "display": "buttons",
-    "help": "Lateral abre de lado, melhor no celular; flutuante desce do ícone da sacola."
+    "help": "Lateral abre de lado; flutuante desce do ícone da sacola; central abre no meio da tela."
   },
   {
     "id": "cart_item_savings",

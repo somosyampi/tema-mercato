@@ -52,6 +52,10 @@
     "card_align": "left",
     "card_name_font": "var(--body)",
     "card_hover": "swap",
-    "card_discount": "stamp"
+    "card_discount": "stamp",
+    "cart_layout": "modal",
+    "footer_style": "band",
+    "product_gallery": "side",
+    "product_photo": "contain"
   }
 }
