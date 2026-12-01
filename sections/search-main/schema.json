@@ -10,16 +10,32 @@
       "id": "title",
       "type": "text",
       "label": "Título",
-      "group": "Topo",
       "default": "Resultados para “{busca}”",
-      "help": "{busca} vira o termo buscado."
+      "help": "{busca} vira o termo buscado.",
+      "group": "Topo"
+    },
+    {
+      "id": "head",
+      "type": "select",
+      "label": "Estilo do topo",
+      "options": [
+        {
+          "value": "band",
+          "label": "Faixa colorida"
+        },
+        {
+          "value": "plain",
+          "label": "Simples"
+        }
+      ],
+      "default": "band",
+      "display": "buttons",
+      "group": "Topo"
     },
     {
       "id": "title_align",
       "type": "select",
       "label": "Alinhamento do título",
-      "group": "Topo",
-      "display": "buttons",
       "options": [
         {
           "value": "left",
@@ -30,48 +46,48 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left",
+      "display": "buttons",
+      "group": "Topo"
     },
     {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",
-      "group": "Topo",
-      "default": true
+      "default": true,
+      "group": "Topo"
     },
     {
       "id": "show_count",
       "type": "boolean",
       "label": "Quantidade de produtos",
-      "group": "Topo",
-      "default": true
+      "default": true,
+      "group": "Topo"
     },
     {
       "id": "columns",
       "type": "number",
       "label": "Produtos por linha no computador",
-      "group": "Produtos",
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4,
+      "group": "Produtos"
     },
     {
       "id": "columns_mobile",
       "type": "number",
       "label": "Produtos por linha no celular",
-      "group": "Produtos",
       "min": 1,
       "max": 2,
       "step": 1,
-      "default": 2
+      "default": 2,
+      "group": "Produtos"
     },
     {
       "id": "filters",
       "type": "select",
       "label": "Filtros",
-      "group": "Filtros",
-      "display": "buttons",
       "options": [
         {
           "value": "sidebar",
@@ -87,71 +103,73 @@
         }
       ],
       "default": "sidebar",
-      "help": "No celular, os filtros abrem sempre num painel."
+      "display": "buttons",
+      "help": "No celular, os filtros abrem sempre num painel.",
+      "group": "Filtros"
     },
     {
       "id": "sort_best_sellers",
       "type": "boolean",
       "label": "Mais vendidos",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_newest",
       "type": "boolean",
       "label": "Novidades",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_rating",
       "type": "boolean",
       "label": "Melhor avaliação",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_lowest_price",
       "type": "boolean",
       "label": "Menor preço",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_highest_price",
       "type": "boolean",
       "label": "Maior preço",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "empty_text",
       "type": "text",
       "label": "Mensagem",
-      "group": "Sem resultados",
-      "default": "Nenhuma peça encontrada para “{busca}”."
+      "default": "Nada encontrado para “{busca}”. Que tal outra palavra?",
+      "group": "Sem resultados"
     },
     {
       "id": "show_popular",
       "type": "boolean",
       "label": "Sugerir os mais buscados",
-      "group": "Sem resultados",
       "default": true,
-      "help": "Os termos mais buscados da loja, também na busca curta demais."
+      "help": "Os termos mais buscados da loja, também na busca curta demais.",
+      "group": "Sem resultados"
     },
     {
       "id": "popular_title",
       "type": "text",
       "label": "Título das sugestões",
-      "group": "Sem resultados",
-      "default": "Os mais buscados"
+      "default": "Os mais buscados",
+      "group": "Sem resultados"
     },
     {
       "id": "short_text",
       "type": "text",
       "label": "Mensagem",
-      "group": "Busca curta",
-      "default": "Digite ao menos 2 letras para buscar."
+      "default": "Digite ao menos 2 letras para buscar.",
+      "group": "Busca curta"
     }
   ]
 }

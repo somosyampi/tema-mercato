@@ -10,11 +10,11 @@
       "id": "visible",
       "type": "number",
       "label": "Avaliações visíveis",
-      "help": "As outras aparecem ao pedir para ver mais.",
       "min": 1,
       "max": 12,
       "step": 1,
-      "default": 4
+      "default": 4,
+      "help": "As outras aparecem ao pedir para ver mais."
     }
   ]
 }

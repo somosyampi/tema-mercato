@@ -7,93 +7,310 @@
   "static": true,
   "settings": [
     {
+      "id": "gallery",
+      "type": "select",
+      "label": "Miniaturas",
+      "options": [
+        {
+          "value": "side",
+          "label": "Ao lado"
+        },
+        {
+          "value": "below",
+          "label": "Embaixo"
+        }
+      ],
+      "default": "side",
+      "display": "buttons",
+      "group": "Fotos"
+    },
+    {
+      "id": "photo_fit",
+      "type": "select",
+      "label": "Ajuste da foto",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Inteira"
+        },
+        {
+          "value": "cover",
+          "label": "Preenchendo"
+        }
+      ],
+      "default": "contain",
+      "display": "buttons",
+      "group": "Fotos"
+    },
+    {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",
-      "group": "Informações",
-      "default": true
+      "default": true,
+      "group": "Informações"
     },
     {
       "id": "show_brand",
       "type": "boolean",
       "label": "Marca",
-      "group": "Informações",
-      "default": true
+      "default": true,
+      "group": "Informações"
     },
     {
       "id": "show_ratings",
       "type": "boolean",
       "label": "Nota das avaliações",
-      "group": "Informações",
-      "default": true
+      "default": true,
+      "group": "Informações"
     },
     {
       "id": "show_installments",
       "type": "boolean",
       "label": "Parcelas",
-      "group": "Informações",
-      "default": true
+      "default": true,
+      "group": "Informações"
     },
     {
       "id": "show_warranty",
       "type": "boolean",
       "label": "Garantia",
-      "group": "Informações",
-      "default": true
+      "default": true,
+      "group": "Informações"
+    },
+    {
+      "id": "panel",
+      "type": "select",
+      "label": "Fundo das informações",
+      "options": [
+        {
+          "value": "card",
+          "label": "Bloco"
+        },
+        {
+          "value": "plain",
+          "label": "Sem fundo"
+        }
+      ],
+      "default": "plain",
+      "display": "buttons",
+      "group": "Informações"
     },
     {
       "id": "add_label",
       "type": "text",
       "label": "Texto do botão de compra",
-      "group": "Compra",
+      "default": "Adicionar à sacola",
       "placeholder": "Adicionar à sacola",
-      "default": "Adicionar à sacola"
+      "group": "Compra"
     },
     {
       "id": "low_stock",
       "type": "number",
       "label": "Aviso de estoque baixo",
-      "group": "Compra",
-      "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso.",
       "min": 0,
       "max": 20,
       "step": 1,
-      "default": 5
+      "default": 5,
+      "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso.",
+      "group": "Compra"
+    },
+    {
+      "id": "promises",
+      "type": "list",
+      "label": "Garantias da loja",
+      "max": 4,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "snowflake",
+              "label": "Refrigerado",
+              "image": "/icons/snowflake.svg"
+            },
+            {
+              "value": "clock",
+              "label": "Prazo e horário",
+              "image": "/icons/clock.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Orgânico",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "sprout",
+              "label": "Natural",
+              "image": "/icons/sprout.svg"
+            },
+            {
+              "value": "wheat-off",
+              "label": "Sem glúten",
+              "image": "/icons/wheat-off.svg"
+            },
+            {
+              "value": "milk-off",
+              "label": "Sem lactose",
+              "image": "/icons/milk-off.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Feito com carinho",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "chef",
+              "label": "Artesanal",
+              "image": "/icons/chef.svg"
+            },
+            {
+              "value": "cup",
+              "label": "Café",
+              "image": "/icons/cup.svg"
+            },
+            {
+              "value": "wine",
+              "label": "Vinhos e bebidas",
+              "image": "/icons/wine.svg"
+            },
+            {
+              "value": "cheese",
+              "label": "Queijos e frios",
+              "image": "/icons/cheese.svg"
+            },
+            {
+              "value": "jar",
+              "label": "Conservas e geleias",
+              "image": "/icons/jar.svg"
+            },
+            {
+              "value": "basket",
+              "label": "Cesta e kit",
+              "image": "/icons/basket.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente",
+              "image": "/icons/gift.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "pin",
+              "label": "Origem",
+              "image": "/icons/pin.svg"
+            },
+            {
+              "value": "calendar",
+              "label": "Estação e calendário",
+              "image": "/icons/calendar.svg"
+            },
+            {
+              "value": "pot",
+              "label": "Receita e cozinha",
+              "image": "/icons/pot.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Compra segura",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "card",
+              "label": "Cartão",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "refresh",
+              "label": "Troca e devolução",
+              "image": "/icons/refresh.svg"
+            }
+          ],
+          "default": "truck",
+          "display": "images"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "snowflake",
+          "text": "Frios e laticínios viajam refrigerados"
+        },
+        {
+          "icon": "box",
+          "text": "Embalado à mão no dia do envio"
+        },
+        {
+          "icon": "shield",
+          "text": "Compra segura e troca garantida"
+        }
+      ],
+      "help": "Aparecem embaixo do botão de compra, em todos os produtos.",
+      "group": "Compra"
     },
     {
       "id": "show_kits",
       "type": "boolean",
       "label": "Kits",
-      "group": "Conteúdo",
-      "default": true
+      "default": true,
+      "group": "Conteúdo"
     },
     {
       "id": "show_video",
       "type": "boolean",
       "label": "Vídeo do produto",
-      "group": "Conteúdo",
-      "default": true
+      "default": true,
+      "group": "Conteúdo"
     },
     {
       "id": "description_open",
       "type": "boolean",
       "label": "Descrição aberta",
-      "group": "Conteúdo",
-      "default": true
+      "default": true,
+      "group": "Conteúdo"
     },
     {
       "id": "show_specifications",
       "type": "boolean",
       "label": "Detalhes",
-      "group": "Conteúdo",
-      "default": true
+      "default": true,
+      "group": "Conteúdo"
     },
     {
       "id": "show_shipping",
       "type": "boolean",
       "label": "Entrega e trocas",
-      "group": "Conteúdo",
-      "default": true
+      "default": true,
+      "group": "Conteúdo"
     }
   ]
 }

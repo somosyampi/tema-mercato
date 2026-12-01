@@ -5,5 +5,12 @@
     "product"
   ],
   "limit": 1,
-  "settings": []
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "default": "Leve junto e economize"
+    }
+  ]
 }
