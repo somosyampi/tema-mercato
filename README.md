@@ -44,7 +44,6 @@ subconjuntos latino e latino estendido):
 - `sections/<nome>/`: o `schema.json`, que o editor mostra, e o `index.tsx`, com o HTML da seção.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
 - `src/`, `styles/` e `public/`: o código que as seções dividem, o CSS e os arquivos estáticos.
-- `demo/banners/`: os banners da loja de demonstração, fora do pacote do tema.
 
 O build é o do núcleo, [`@yampi/storefront-core`](https://github.com/somosyampi/storefront-core):
 `npm install` e `npm run build`. Os componentes de compra vêm do
