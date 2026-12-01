@@ -3,7 +3,7 @@
   --surface: #f7ead3;
   --text: #2b1a12;
   --muted: #6b5446;
-  --accent: #c8381f;
+  --accent: #c2341b;
   --on-accent: #fff8ee;
   --highlight: #f2b134;
   --on-highlight: #2b1a12;
@@ -11,13 +11,13 @@
   --sale: #f2b134;
   --sale-text: #2b1a12;
   --save: #47672a;
-  --button: #c8381f;
+  --button: #c2341b;
   --button-text: #fff8ee;
   --button-2: #2b1a12;
   --button-2-text: #fff8ee;
   --header-bg: #fff8ee;
   --header-text: #2b1a12;
-  --notice-bg: #c8381f;
+  --notice-bg: #c2341b;
   --notice-text: #fff8ee;
   --footer-bg: #2b1a12;
   --footer-text: #f7ead3;
@@ -117,6 +117,10 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+:is(.notice, .footer, .block[data-tone]) :focus-visible {
+  outline-color: currentColor;
 }
 
 .gallery-thumbs button:focus-visible,
@@ -409,6 +413,10 @@ button {
 }
 
 .block:is([data-tone='accent'], [data-tone='highlight'], [data-tone='inverse']) > * {
+  --accent: var(--tone-text);
+  --on-accent: var(--tone-bg);
+  --button: var(--tone-text);
+  --button-text: var(--tone-bg);
   --button-2: var(--tone-text);
   --button-2-text: var(--tone-bg);
 }
@@ -416,18 +424,6 @@ button {
 .block[data-tone='highlight'] > * {
   --sale: var(--tone-text);
   --sale-text: var(--tone-bg);
-}
-
-.block[data-tone='inverse'] > * {
-  --accent: var(--highlight);
-  --button: var(--highlight);
-  --button-text: var(--on-highlight);
-}
-
-.block:is([data-tone='accent'], [data-tone='highlight']) > * {
-  --accent: var(--tone-text);
-  --button: var(--tone-text);
-  --button-text: var(--tone-bg);
 }
 
 .block[data-tone][data-panel='card'] {
@@ -4939,7 +4935,7 @@ button.gallery-main:enabled {
   height: 72px;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8381f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h17l-2 9.5h-13l-2-9.5Z'/%3E%3Cpath d='M8 10l3-5.5M16 10l-3-5.5M9 13.5v3M12 13.5v3M15 13.5v3'/%3E%3C/svg%3E") center / 34px no-repeat;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2341b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h17l-2 9.5h-13l-2-9.5Z'/%3E%3Cpath d='M8 10l3-5.5M16 10l-3-5.5M9 13.5v3M12 13.5v3M15 13.5v3'/%3E%3C/svg%3E") center / 34px no-repeat;
   content: '';
 }
 

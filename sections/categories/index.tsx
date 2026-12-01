@@ -27,7 +27,9 @@ export default function Categories({ id, settings, store }: Props) {
             <a href={category.href}>
               {settings.shape !== 'label' && (
                 <span className="category-cover" data-tint={index % 3}>
-                  {category.cover ? <Image src={category.cover} alt="" fill sizes={`(min-width: 900px) ${Math.round(100 / columns)}vw, 30vw`} /> : <span className="initial">{category.name.charAt(0)}</span>}
+                  {category.cover ? <Image src={category.cover} alt="" fill sizes={`(min-width: 900px) ${Math.round(100 / columns)}vw, 30vw`} /> : <span className="initial" aria-hidden="true">
+                      {category.name.charAt(0)}
+                    </span>}
                 </span>
               )}
               <span className={settings.names || settings.shape === 'label' || !category.cover ? 'category-name' : 'sr-only'}>{category.name}</span>
