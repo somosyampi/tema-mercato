@@ -3163,8 +3163,10 @@ a.recipe-link:hover h3 {
 }
 
 .listing-head[data-style='band'] {
+  --band: clamp(22px, 4.5vw, 64px);
+
   overflow: hidden;
-  padding: clamp(28px, 4.5vw, 60px) clamp(22px, 4.5vw, 64px);
+  padding: clamp(28px, 4.5vw, 60px) var(--band);
   border-radius: calc(var(--r) * 1.6);
   background: var(--surface);
 }
@@ -3230,6 +3232,21 @@ a.recipe-link:hover h3 {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 6px;
+}
+
+@media (max-width: 699px) {
+  .listing-head .chips {
+    flex-wrap: nowrap;
+    max-width: calc(100% + 2 * var(--band, 0px));
+    margin-inline: calc(-1 * var(--band, 0px));
+    padding-inline: var(--band, 0px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .listing-head .chips a {
+    flex: none;
+  }
 }
 
 .chips a {
