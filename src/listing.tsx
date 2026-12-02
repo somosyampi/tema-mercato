@@ -120,7 +120,9 @@ export function ListingView({ store, listing, settings, globals, title = listing
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const layout = String(globals.listing_filters ?? 'sidebar')
-  const shownFacets = layout === 'hidden' ? [] : facets
+  const shownFacets =
+    layout === 'hidden' ? [] : facets.filter(({ param }) => (globals.filter_brands !== false || !param.startsWith('brand')) && (globals.filter_categories !== false || !param.startsWith('categor')))
+  const open = globals.filters_open && globals.filters_open !== 'all' ? Number(globals.filters_open) : undefined
   const filtering = Object.values(state.filters ?? {}).flat().length
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...SORT_ORDER.filter((sort) => settings[`sort_${sort}`]).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const current = sorts.find(([sort]) => sort === state.sort_by)?.[1] ?? 'Destaques'
@@ -177,7 +179,7 @@ export function ListingView({ store, listing, settings, globals, title = listing
       </div>
 
       <div className="listing-body">
-        <Filters facets={shownFacets} state={state} base={listing.base} extra={listing.extra} total={total} labels={LABELS} />
+        <Filters facets={shownFacets} state={state} base={listing.base} extra={listing.extra} total={total} open={open} exclusive={globals.filters_exclusive === true} labels={LABELS} />
         <div className="listing-results">
           {products.length > 0 ? <Products products={products} options={cardOptions(globals)} columns={columns} mobile={mobile} eager={2} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}
           <Pagination state={state} pages={pages} href={href} />
