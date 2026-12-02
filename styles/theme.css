@@ -168,7 +168,8 @@ button {
 .footer h2,
 .ribbon,
 .pull figcaption,
-.tiers-title {
+.tiers-title,
+.spend-tiers-title {
   font-family: var(--label-font, var(--body));
   font-size: calc(var(--label-size, 12) * 1px);
   font-style: var(--label-style, normal);
@@ -4164,7 +4165,8 @@ button.gallery-main:enabled {
   margin-top: 24px;
 }
 
-.tiers-title {
+.tiers-title,
+.spend-tiers-title {
   width: fit-content;
   margin-bottom: 10px;
   padding: 6px 12px;
@@ -4224,6 +4226,28 @@ button.gallery-main:enabled {
 
 .product-page[data-tiers='cards'] .tiers button > :last-child {
   white-space: normal;
+}
+
+.spend-tiers {
+  margin-bottom: 24px;
+}
+
+.spend-tiers-note {
+  margin: -4px 0 10px;
+  font-size: 13px;
+}
+
+.spend-tiers ul {
+  display: grid;
+  gap: 8px;
+}
+
+.spend-tiers li {
+  padding: 12px 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.35;
 }
 
 .customizations {
