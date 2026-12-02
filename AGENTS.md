@@ -52,6 +52,34 @@ uso; este arquivo, como trabalhar no tema.
    confere o formato.
 9. **Um CSS só,** sem framework: cada regra pesa em todas as páginas.
 
+## Estilo do tema
+
+- **Segmento:** empórios, mercearias finas, cafés, vinhos e alimentos artesanais, com produtor, safra e entrega.
+- **Tom:** quente e apetitoso, de mercearia de bairro com alma de feira. Os textos são afetivos e coloquiais e
+  contam a história da comida ("A pressa não combina com queijo bom", "O que está saindo do forno", "Quem
+  provou, aprovou"): produtor, estação, despensa, mesa.
+- **Tipografia:** Fraunces nos títulos, serifa encorpada no peso 600, com a linha justa (104%); Rubik no texto,
+  sem serifa e de cantos arredondados, simpática. O nome do produto no card sai na fonte dos títulos. A Young
+  Serif é a alternativa dos títulos, no Oliva; no Café, os rótulos viram Fraunces em itálico, como num cardápio.
+- **Cores:** `--bg` creme, `--surface` palha, `--text` marrom-café, `--accent` vermelho-tomate (botão e aviso) e
+  `--highlight` mostarda, que também é o selo de promoção (`--sale`), com texto escuro. `--save` verde; o rodapé
+  é marrom.
+- **Formas e ritmo:** cantos de 18px (`--r`, com `--r-small`), botão em pílula e cara de rótulo: desconto em selo
+  redondo ou etiqueta, selos de orgânico e artesanal, preços pontilhados no cardápio. Cada seção pode ser faixa
+  inteira ou bloco arredondado, com o seu tom; foto do card quadrada e inteira, que troca ao passar o mouse.
+- **Variações:** cabeçalho à esquerda, no centro ou mínimo, com o menu em texto ou etiquetas; sacola lateral,
+  flutuante ou central; rodapé em colunas, centralizado ou em faixa; card simples, em bloco ou com borda;
+  galeria ao lado, embaixo ou em grade; filtros na lateral, no topo ou num painel; banner principal com o texto
+  sobre a imagem, ao lado ou só a imagem; categorias em círculo, arco, quadrado ou etiqueta; produtos em grade,
+  cardápio ou um em destaque.
+- **Presets:** Tomate (o padrão), Oliva (oliva e terracota, Young Serif, botão reto em maiúsculas, cantos de
+  4px, mais ar, card com borda e etiqueta, cabeçalho centralizado) e Café (café escuro com caramelo, Rubik em
+  negrito e maiúsculas nos títulos, card em bloco, cabeçalho mínimo e transparente, rodapé em faixa).
+- **Fotos:** comida de verdade, em luz natural quente: queijo, pão, café sendo passado, azeite, ingrediente cru
+  sobre madeira e linho; do produtor, as mãos e o lugar. Sem rosto identificável nem rótulo de marca à mostra.
+- **Evite:** cor fria, branco puro no fundo, foto fria de estúdio nos banners e a cara de folheto de
+  supermercado: preço gritando, tudo em destaque, selo em cima de selo.
+
 ## Antes de dar por pronto
 
 - `npm run build`: valida o contrato e compila.
