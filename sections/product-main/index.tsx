@@ -6,6 +6,7 @@ import { plain } from '@yampi/store-components/lib/format'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import { Video } from '@yampi/store-components/video'
 import { Fragment, type ReactNode } from 'react'
 import { Icon, type Props, type Settings } from '../../src/shared'
@@ -15,6 +16,8 @@ const THUMB = { width: 72, height: 72 }
 const TILE = { width: 200, height: 200 }
 const LABELS = { add: 'Adicionar à sacola', choose: 'Escolha: {name}', allInstallments: 'Ver todas as parcelas' }
 const KIT_LABELS = { add: 'Adicionar o kit à sacola' }
+
+const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
 
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
@@ -45,7 +48,7 @@ export default function ProductMain({ settings, store, model }: Props) {
   ].filter(Boolean) as { id: string; title: string; open: boolean; body: ReactNode }[]
 
   return (
-    <div className="product-page" data-gallery={model.settings.product_gallery} data-fit={model.settings.product_photo} data-panel={settings.panel}>
+    <div className="product-page" data-gallery={model.settings.product_gallery} data-fit={model.settings.product_photo} data-panel={settings.panel} data-tiers={settings.tiers_style} data-kits={settings.kits_style}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -71,17 +74,26 @@ export default function ProductMain({ settings, store, model }: Props) {
         prices={settings.show_installments ? product.prices : { ...product.prices, installments: undefined }}
         variations={product.variations}
         skus={product.skus}
-        tiers={product.tiers}
+        tiers={settings.show_tiers ? product.tiers : []}
         flags={product.flags}
         ratings={settings.show_ratings ? product.rated?.ratings : undefined}
         warranty={settings.show_warranty ? product.warranty : undefined}
         installments={settings.show_installments ? product.installments : undefined}
-        cashbacks={store.cashbacks}
+        cashbacks={settings.show_cashback ? store.cashbacks : []}
+        cashbackFormat={settings.cashback_format}
+        cashbackThreshold={settings.cashback_threshold}
+        cashbackFrom={settings.cashback_from}
         lowStock={settings.low_stock}
         groups={product.groups}
         sizes={PHOTO_SIZES}
         thumb={model.settings.product_gallery === 'grid' ? TILE : THUMB}
-        labels={{ ...LABELS, add: settings.add_label || LABELS.add }}
+        labels={{
+          ...LABELS,
+          add: settings.add_label || LABELS.add,
+          ...(settings.tiers_title && { tiers: settings.tiers_title }),
+          ...(settings.cashback_text && { cashback: cashbackText(settings.cashback_text) }),
+          ...(settings.cashback_from_text && { cashbackFrom: cashbackText(settings.cashback_from_text) }),
+        }}
       >
         {promises.length > 0 && (
           <ul className="promises">
@@ -93,7 +105,10 @@ export default function ProductMain({ settings, store, model }: Props) {
             ))}
           </ul>
         )}
-        {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={KIT_LABELS} />)}
+        {settings.show_spend && product.spend && (
+          <SpendTiers tiers={product.spend} labels={{ ...(settings.spend_title && { title: settings.spend_title }), note: settings.spend_note }} />
+        )}
+        {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={settings.kits_title ? { ...KIT_LABELS, eyebrow: settings.kits_title } : KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
         {model.settings.product_info === 'tabs' && panels.length > 1 ? (
           <div className="tabs">

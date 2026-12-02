@@ -1027,7 +1027,87 @@
       }
     ],
     "default": "sidebar",
-    "help": "No celular, os filtros abrem sempre num painel."
+    "help": "No celular, os filtros abrem sempre num painel. Eles vêm do cadastro dos produtos da loja: a marca, as categorias e os filtros de cada produto, como sabor e tamanho."
+  },
+  {
+    "id": "filters_open",
+    "type": "select",
+    "label": "Grupos abertos",
+    "group": "Categorias e busca",
+    "visible_if": {
+      "listing_filters": [
+        "sidebar",
+        "top",
+        "drawer"
+      ]
+    },
+    "options": [
+      {
+        "value": "all",
+        "label": "Todos"
+      },
+      {
+        "value": "3",
+        "label": "Os 3 primeiros"
+      },
+      {
+        "value": "2",
+        "label": "Os 2 primeiros"
+      },
+      {
+        "value": "1",
+        "label": "O primeiro"
+      },
+      {
+        "value": "0",
+        "label": "Nenhum"
+      }
+    ],
+    "default": "all",
+    "help": "Os outros grupos começam fechados."
+  },
+  {
+    "id": "filters_exclusive",
+    "type": "boolean",
+    "label": "Um grupo aberto por vez",
+    "group": "Categorias e busca",
+    "visible_if": {
+      "listing_filters": [
+        "sidebar",
+        "top",
+        "drawer"
+      ]
+    },
+    "default": false,
+    "help": "Abrir um grupo fecha o que estava aberto."
+  },
+  {
+    "id": "filter_brands",
+    "type": "boolean",
+    "label": "Filtro de marca",
+    "group": "Categorias e busca",
+    "visible_if": {
+      "listing_filters": [
+        "sidebar",
+        "top",
+        "drawer"
+      ]
+    },
+    "default": true
+  },
+  {
+    "id": "filter_categories",
+    "type": "boolean",
+    "label": "Filtro de categorias",
+    "group": "Categorias e busca",
+    "visible_if": {
+      "listing_filters": [
+        "sidebar",
+        "top",
+        "drawer"
+      ]
+    },
+    "default": true
   },
   {
     "id": "cart_layout",
