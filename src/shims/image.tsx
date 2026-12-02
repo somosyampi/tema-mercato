@@ -1,4 +1,3 @@
-import { IMAGE_HOSTS } from '@yampi/storefront-core/theme'
 import type { ImgHTMLAttributes } from 'react'
 import { preload } from 'react-dom'
 
@@ -12,9 +11,11 @@ const resized = (src: string, width: number) => `/_yampi/img?url=${encodeURIComp
 // Sem `sizes`, o navegador lê os descritores `w` do srcset como se a imagem ocupasse a tela inteira.
 const sizesOf = (sizes: string | undefined, width: Props['width'], fill?: boolean) => sizes ?? (!fill && Number(width) > 0 ? `${Number(width)}px` : undefined)
 
+const YAMPI = /^https:\/\/[\w-]+\.yampi\.me\//
+
 function sources(src: string, sizes?: string) {
   // O redimensionador da plataforma só aceita fotos da Yampi: arquivo do tema e capa do YouTube vão como estão.
-  if (!IMAGE_HOSTS.some((host) => src.startsWith(`https://${host}/`))) return { srcSet: undefined, src, sizes: undefined }
+  if (!YAMPI.test(src)) return { srcSet: undefined, src, sizes: undefined }
   const fractions = [...(sizes ?? '').matchAll(/(\d+)vw/g)].map((match) => Number(match[1]) / 100)
   const widths = fractions.length ? WIDTHS.filter((width) => width >= 640 * Math.min(...fractions)) : WIDTHS
   return { srcSet: widths.map((width) => `${resized(src, width)} ${width}w`).join(', '), src: resized(src, widths[widths.length - 1]), sizes }
