@@ -1,5 +1,5 @@
 {
-  "name": "prova-tema-mercato",
+  "name": "tema-mercato",
   "main": "dist/worker.js",
   "no_bundle": true,
   "compatibility_date": "2026-09-01",
