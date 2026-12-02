@@ -324,11 +324,83 @@
       "group": "Destaques"
     },
     {
+      "id": "show_tiers",
+      "type": "boolean",
+      "label": "Desconto progressivo",
+      "default": true,
+      "help": "Os descontos por quantidade cadastrados no produto.",
+      "group": "Destaques"
+    },
+    {
+      "id": "tiers_title",
+      "type": "text",
+      "label": "Título do desconto progressivo",
+      "default": "Leve mais, pague menos",
+      "visible_if": {
+        "show_tiers": true
+      },
+      "group": "Destaques"
+    },
+    {
+      "id": "tiers_style",
+      "type": "select",
+      "label": "Estilo do desconto progressivo",
+      "options": [
+        {
+          "value": "list",
+          "label": "Lista"
+        },
+        {
+          "value": "cards",
+          "label": "Lado a lado"
+        }
+      ],
+      "default": "list",
+      "display": "buttons",
+      "visible_if": {
+        "show_tiers": true
+      },
+      "group": "Destaques"
+    },
+    {
       "id": "show_kits",
       "type": "boolean",
       "label": "Kits",
       "default": true,
-      "group": "Conteúdo"
+      "help": "Os kits do catálogo que levam este produto.",
+      "group": "Destaques"
+    },
+    {
+      "id": "kits_title",
+      "type": "text",
+      "label": "Título dos kits",
+      "default": "Leve o kit",
+      "visible_if": {
+        "show_kits": true
+      },
+      "group": "Destaques"
+    },
+    {
+      "id": "kits_style",
+      "type": "select",
+      "label": "Estilo dos kits",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Em destaque"
+        },
+        {
+          "value": "list",
+          "label": "Simples"
+        }
+      ],
+      "default": "boxed",
+      "display": "buttons",
+      "help": "Em destaque: num bloco com a cor de superfície. Simples: sobre o fundo da página, entre linhas pontilhadas.",
+      "visible_if": {
+        "show_kits": true
+      },
+      "group": "Destaques"
     },
     {
       "id": "show_video",

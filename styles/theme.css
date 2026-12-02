@@ -4209,6 +4209,23 @@ button.gallery-main:enabled {
   white-space: nowrap;
 }
 
+.product-page[data-tiers='cards'] .tiers ul {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.product-page[data-tiers='cards'] .tiers button {
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  height: 100%;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.product-page[data-tiers='cards'] .tiers button > :last-child {
+  white-space: normal;
+}
+
 .customizations {
   margin: 24px 0 0;
   padding: 0;
@@ -4427,6 +4444,13 @@ button.gallery-main:enabled {
   width: 100%;
 }
 
+.product-page[data-kits='list'] .kit {
+  padding: 20px 0;
+  border-block: 1.5px dashed color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 0;
+  background: none;
+}
+
 @media (min-width: 1000px) {
   .product {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
@@ -4514,6 +4538,17 @@ button.gallery-main:enabled {
 
 .combo + .combo {
   margin-top: 16px;
+}
+
+.product-extra[data-combos='plain'] .combo {
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-block: 1.5px dashed color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 0;
+  background: none;
+}
+
+.product-extra[data-combos='plain'] .combo-media {
+  background: var(--surface);
 }
 
 .combo-items {
