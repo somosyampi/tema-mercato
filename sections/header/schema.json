@@ -61,6 +61,23 @@
       "type": "boolean",
       "label": "Mais buscados ao clicar no campo",
       "default": true,
+      "help": "Os termos que os clientes mais buscam na loja. Eles vêm das buscas feitas nela: numa loja nova, a lista começa vazia.",
+      "group": "Busca"
+    },
+    {
+      "id": "search_terms",
+      "type": "textarea",
+      "label": "Termos sugeridos",
+      "placeholder": "Queijo canastra\nCafé especial",
+      "help": "Um termo por linha. Aparecem ao clicar no campo, antes dos mais buscados.",
+      "group": "Busca"
+    },
+    {
+      "id": "search_title",
+      "type": "text",
+      "label": "Título das sugestões",
+      "default": "Mais buscados",
+      "help": "O título da lista que abre ao clicar no campo.",
       "group": "Busca"
     }
   ]
