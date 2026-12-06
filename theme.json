@@ -1,6 +1,6 @@
 {
   "name": "Mercato",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "model": 2,
   "hosts": {
     "frame": [
@@ -23,12 +23,10 @@
       "Página de produto com variações, Pix e as garantias da loja"
     ],
     "changes": [
-      "Busca com termos sugeridos pela loja antes dos mais buscados, e o título dessa lista editável.",
-      "Filtros com quantos grupos começam abertos, um aberto por vez e os de marca e de categorias ligáveis.",
-      "Cashback no produto em percentual, em reais ou automático, com texto editável e aviso do valor mínimo.",
-      "Desconto pelo valor da compra na página do produto, com título e nota editáveis.",
-      "Desconto progressivo, kits e compre junto com título e estilo próprios.",
-      "Correção: um termo de busca com $ mudava o título da página de resultados."
+      "Landing pages: a página de venda de um produto, com a compra que leva direto ao checkout ou abre o sacola",
+      "Seções da landing page: compra, contagem regressiva, pessoas na loja, compre junto, avaliações, garantias, perguntas frequentes e imagem e texto",
+      "As seções selos, banners promocionais, carrossel de imagens, como funciona a entrega e imagem com texto, entre outras, também nas landing pages",
+      "As outras páginas da loja não mudam"
     ],
     "demo": "https://tema-mercato.yampi-store.com",
     "images": [
