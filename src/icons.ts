@@ -130,5 +130,12 @@ export const ICONS: Record<string, string[]> = {
     "M4 13a8 8 0 0 0 14.3 4.5",
     "M5.5 3v3.5H9",
     "M18.5 21v-3.5H15"
+  ],
+  "lock": [
+    "M6 11h12v9H6z",
+    "M9 11V8a3 3 0 0 1 6 0v3"
+  ],
+  "check": [
+    "M5 12.5l4.5 4.5L19 7.5"
   ]
 }

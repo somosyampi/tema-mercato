@@ -1,6 +1,9 @@
 import { AddKit, CartButton, CartProvider } from '@yampi/store-components/cart'
 import { Combos } from '@yampi/store-components/combos'
 import { CookieNotice } from '@yampi/store-components/cookie-notice'
+import { LandingCountdown } from '@yampi/store-components/landing-countdown'
+import { LandingOffer } from '@yampi/store-components/landing-offer'
+import { LandingVisitors } from '@yampi/store-components/landing-visitors'
 import { ProductView } from '@yampi/store-components/product-view'
 import { QuickBuy } from '@yampi/store-components/quick-buy'
 import { SearchBox } from '@yampi/store-components/search'
@@ -9,7 +12,7 @@ import type { ComponentType, ReactNode } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 
-const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, CookieNotice, ProductView, QuickBuy, SearchBox, Video }
+const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, CookieNotice, LandingCountdown, LandingOffer, LandingVisitors, ProductView, QuickBuy, SearchBox, Video }
 
 // ponytail: as ilhas são desenhadas de novo no navegador, não hidratadas: um portal por ilha, todas sob o mesmo
 // CartProvider, para dividirem a sacola. Hidratar sem trocar o HTML pede o formato do React Server Components.

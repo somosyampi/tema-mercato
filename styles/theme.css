@@ -5626,3 +5626,236 @@ button.gallery-main:enabled {
     transition: none !important;
   }
 }
+
+body:not(:has(.footer)) main {
+  padding-bottom: clamp(44px, 6.5vw, 88px);
+}
+
+@media (max-width: 999px) {
+  [data-buy-bar] body:not(:has(.footer)) main {
+    padding-bottom: 112px;
+  }
+}
+
+.landing-offer {
+  scroll-margin-top: 24px;
+}
+
+yampi-section:not(:first-child) .landing-offer {
+  padding-top: clamp(24px, 5vw, 64px);
+}
+
+.landing-countdown {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 18px var(--gutter);
+  background: var(--highlight);
+  color: var(--on-highlight);
+  text-align: center;
+}
+
+yampi-section:not(:first-child) .landing-countdown {
+  margin-top: clamp(44px, 6.5vw, 88px);
+}
+
+.landing-countdown-title,
+.landing-countdown-part,
+.landing-countdown-ended {
+  font: 600 calc(var(--label-size, 12) * 1px) / 1.3 var(--label-font, var(--body));
+  letter-spacing: calc(var(--label-tracking, 14) * 0.01em);
+  text-transform: uppercase;
+}
+
+.landing-countdown-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px clamp(12px, 3vw, 32px);
+  min-height: 54px;
+  font: var(--heading-weight, 600) 20px / 1.2 var(--heading);
+}
+
+.landing-countdown-part {
+  display: grid;
+  justify-items: center;
+  color: var(--on-highlight);
+}
+
+.landing-countdown-part strong {
+  min-width: 2ch;
+  color: var(--on-highlight);
+  font: var(--heading-weight, 600) 36px / 1 var(--heading);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-visitors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px var(--gutter) 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.landing-visitors::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--save);
+  content: '';
+}
+
+.landing-guarantees,
+.landing-faq,
+.landing-story {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(44px, 6.5vw, 88px) var(--gutter) 0;
+}
+
+.landing-faq {
+  max-width: 880px;
+}
+
+.landing-guarantees,
+.landing-faq h2 {
+  text-align: center;
+}
+
+.landing-guarantees h2,
+.landing-faq h2,
+.landing-story-body h2 {
+  margin-bottom: clamp(16px, 2.4vw, 32px);
+  font-size: calc(clamp(30px, 4.1vw, 54px) * var(--h-scale));
+}
+
+.landing-guarantees ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px 0;
+  border-block: 1px solid var(--line);
+}
+
+.landing-guarantee {
+  display: grid;
+  flex: 0 1 300px;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+}
+
+.landing-guarantee svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.landing-guarantee strong {
+  font-weight: 600;
+}
+
+.landing-guarantee p {
+  max-width: 32ch;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.landing-faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-faq-item:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.landing-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.landing-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-faq-item summary::after {
+  color: var(--muted);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  content: '+';
+}
+
+.landing-faq-item[open] summary::after {
+  content: '–';
+}
+
+.landing-faq-item h3 {
+  font: 500 1.0625em / 1.45 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.landing-faq-item .prose {
+  padding: 0 40px 24px 0;
+  color: var(--muted);
+}
+
+.landing-story {
+  display: grid;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+
+.landing-story-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.landing-story-media img {
+  object-fit: cover;
+}
+
+.landing-story-body {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.landing-story-body h2 {
+  margin: 0;
+}
+
+.landing-story-body .prose {
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.landing-story-body .button {
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .landing-story:has(.landing-story-media) {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  .landing-story[data-flip] .landing-story-media {
+    order: 2;
+  }
+}
