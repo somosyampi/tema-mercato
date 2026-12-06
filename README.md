@@ -42,6 +42,7 @@ subconjuntos latino e latino estendido):
 - `theme.json`: nome, versão, os hosts externos que as seções usam e o que o catálogo de temas mostra.
 - `config/`: as configurações globais e os presets.
 - `sections/<nome>/`: o `schema.json`, que o editor mostra, e o `index.tsx`, com o HTML da seção.
+  As do kit da landing page (`kit-*`) levam só o `index.tsx`, porque o schema delas vem do núcleo.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
 - `src/`, `styles/` e `public/`: o código que as seções dividem, o CSS e os arquivos estáticos.
 
