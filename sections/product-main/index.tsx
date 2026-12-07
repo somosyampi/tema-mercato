@@ -6,6 +6,7 @@ import { plain } from '@yampi/store-components/lib/format'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { Specs } from '@yampi/store-components/specs'
 import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import { Video } from '@yampi/store-components/video'
 import { Fragment, type ReactNode } from 'react'
@@ -25,7 +26,7 @@ export default function ProductMain({ settings, store, model }: Props) {
   const promises = (settings.promises as Settings[]).filter((item) => item.text)
   const panels = [
     product.description && { id: 'descricao', title: 'Descrição', open: settings.description_open === true, body: <Prose html={product.description} /> },
-    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes', open: false, body: <Prose html={product.specifications} /> },
+    settings.show_specifications && product.specifications && { id: 'detalhes', title: 'Detalhes', open: false, body: <Specs html={product.specifications} /> },
     settings.show_shipping && {
       id: 'entrega',
       title: 'Entrega e trocas',
@@ -110,7 +111,20 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={settings.kits_title ? { ...KIT_LABELS, eyebrow: settings.kits_title } : KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {model.settings.product_info === 'tabs' && panels.length > 1 ? (
+        {settings.info_layout !== 'panels' ? (
+          panels.length > 0 && (
+            <div className="product-sheet">
+              {panels.map((panel) => (
+                <section key={panel.id} aria-labelledby={`ficha-${panel.id}`}>
+                  <h2 id={`ficha-${panel.id}`} className="eyebrow">
+                    {panel.title}
+                  </h2>
+                  {panel.body}
+                </section>
+              ))}
+            </div>
+          )
+        ) : model.settings.product_info === 'tabs' && panels.length > 1 ? (
           <div className="tabs">
             {panels.map((panel, index) => (
               <Fragment key={panel.id}>

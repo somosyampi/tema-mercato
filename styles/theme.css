@@ -5895,3 +5895,96 @@ yampi-section:not(:first-child) .landing-countdown {
     opacity: 0.45;
   }
 }
+
+:root:has(main[data-width='full']) {
+  --max: 100vw;
+}
+
+main[data-width='full'] .block[data-tone][data-panel='card'] {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border-radius: 0;
+}
+
+main[data-width='full'] .prose {
+  max-width: 72ch;
+}
+
+@media (min-width: 1000px) {
+  main[data-width='full'] .product {
+    grid-template-columns: minmax(0, 1.4fr) minmax(360px, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root:has(main[data-width='full']) [data-yampi-listing] .listing-body .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  :root:has(main[data-width='full']) [data-yampi-listing] .listing-body .products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1900px) {
+  :root:has(main[data-width='full']) [data-yampi-listing] .listing-body .products {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.product-sheet {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.product-sheet .eyebrow {
+  margin-bottom: 10px;
+}
+
+.specs {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-small);
+  font-size: 14px;
+}
+
+.specs div {
+  display: grid;
+  grid-template-columns: minmax(110px, 38%) minmax(0, 1fr);
+}
+
+.specs div:nth-child(odd) {
+  background: var(--surface);
+}
+
+.specs div + div {
+  border-top: 1px solid var(--line);
+}
+
+.specs :is(dt, dd) {
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.specs dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.specs-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.accordion .specs,
+.tabs .specs {
+  margin-bottom: 20px;
+}
