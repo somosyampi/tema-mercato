@@ -1,6 +1,6 @@
 {
   "name": "Mercato",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "model": 2,
   "hosts": {
     "frame": [
@@ -48,9 +48,7 @@
       "estilos-prontos"
     ],
     "changes": [
-      "Largura da página: contida ou em tela cheia, com banners até a borda e vitrine de 4 a 6 colunas nas telas grandes",
-      "Descrição e detalhes do produto compactos, numa coluna ao lado das fotos, com as especificações numa tabela de duas colunas; sanfonas e abas seguem como opção",
-      "Especificações do produto em lista de nome e valor quando o texto do lojista traz esses pares"
+      "O catálogo de temas mostra os segmentos e os recursos do tema, para quem procura um tema filtrar por eles"
     ],
     "demo": "https://tema-mercato.yampi-store.com",
     "images": [
