@@ -5934,3 +5934,57 @@ main[data-width='full'] .prose {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+.product-sheet {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.product-sheet .eyebrow {
+  margin-bottom: 10px;
+}
+
+.specs {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-small);
+  font-size: 14px;
+}
+
+.specs div {
+  display: grid;
+  grid-template-columns: minmax(110px, 38%) minmax(0, 1fr);
+}
+
+.specs div:nth-child(odd) {
+  background: var(--surface);
+}
+
+.specs div + div {
+  border-top: 1px solid var(--line);
+}
+
+.specs :is(dt, dd) {
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.specs dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.specs-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.accordion .specs,
+.tabs .specs {
+  margin-bottom: 20px;
+}

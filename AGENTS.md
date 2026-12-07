@@ -89,6 +89,19 @@ desenha.
 - Depois da troca, o `src/client.tsx` monta as ilhas da área nova (evento `yampi:listing`) e solta as que saíram
   da página.
 
+## Largura e página de produto
+
+- A configuração global "Largura da página" (`page_layout`) escolhe entre a página contida e a tela cheia. Na
+  tela cheia, o `<main>` leva `data-width="full"`, a `--max` vira `100vw` e o bloco do fim do `styles/theme.css`
+  leva os painéis de fundo colorido até a borda, sem canto, dá à vitrine de 4 a 6 colunas e aumenta a galeria do
+  produto; o texto longo (`.prose`) fica em 72ch.
+- A descrição e os detalhes do produto têm dois layouts, no campo "Descrição e detalhes" (`info_layout`) da
+  seção do produto: compacto, o padrão, com a descrição, os detalhes e a entrega numa coluna só ao lado das
+  fotos (`.product-sheet`), e sanfonas ou abas, que seguem "Descrição e detalhes" das configurações gerais.
+- Os detalhes passam pelo `Specs` do store-components: as linhas "nome: valor" e as tabelas de duas colunas
+  viram uma tabela de duas colunas, com as linhas alternadas (`dl.specs`), e o resto fica como texto. O tema não
+  inventa campos de produto: medidas e cuidados só aparecem quando o lojista os escreve nas especificações.
+
 ## Estilo do tema
 
 - **Segmento:** empórios, mercearias finas, cafés, vinhos e alimentos artesanais, com produtor, safra e entrega.

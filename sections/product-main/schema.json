@@ -432,6 +432,25 @@
       "group": "Destaques"
     },
     {
+      "id": "info_layout",
+      "type": "select",
+      "label": "Descrição e detalhes",
+      "group": "Conteúdo",
+      "default": "compact",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "compact",
+          "label": "Compacto"
+        },
+        {
+          "value": "panels",
+          "label": "Sanfonas ou abas"
+        }
+      ],
+      "help": "Compacto: tudo numa coluna ao lado das fotos, com as especificações numa tabela. Sanfonas ou abas: como em \"Descrição e detalhes\", nas configurações gerais."
+    },
+    {
       "id": "show_video",
       "type": "boolean",
       "label": "Vídeo do produto",
