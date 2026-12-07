@@ -1,6 +1,6 @@
 {
   "name": "tema-mercato",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "O Mercato, tema da Yampi para lojas de alimentos, empórios, cafés e bebidas.",
   "license": "MIT",
   "private": true,
@@ -14,9 +14,9 @@
     "react-dom": "19.3.0"
   },
   "peerDependencies": {
-    "@yampi/storefront-core": "^0.21.0"
+    "@yampi/storefront-core": "^0.22.0"
   },
   "devDependencies": {
-    "@yampi/storefront-core": "github:somosyampi/storefront-core#v0.21.0"
+    "@yampi/storefront-core": "github:somosyampi/storefront-core#v0.22.0"
   }
 }

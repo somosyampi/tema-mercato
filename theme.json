@@ -1,6 +1,6 @@
 {
   "name": "Mercato",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "model": 2,
   "hosts": {
     "frame": [
@@ -22,10 +22,33 @@
       "Filtros, ordenação e paginação nas categorias e na busca",
       "Página de produto com variações, Pix e as garantias da loja"
     ],
+    "segments": [
+      "alimentos-e-bebidas"
+    ],
+    "features": [
+      "kits-e-assinatura",
+      "tela-cheia",
+      "cabecalho-fixo",
+      "segunda-foto",
+      "perguntas-frequentes",
+      "filtros-sem-recarregar",
+      "busca-com-sugestoes",
+      "compra-rapida",
+      "formatos-de-carrinho",
+      "layouts-de-galeria",
+      "barra-de-compra-fixa",
+      "video-do-produto",
+      "cashback",
+      "preco-por-quantidade",
+      "compre-junto",
+      "avaliacoes-e-perguntas",
+      "estoque-baixo",
+      "depoimentos",
+      "landing-pages",
+      "estilos-prontos"
+    ],
     "changes": [
-      "Largura da página: contida ou em tela cheia, com banners até a borda e vitrine de 4 a 6 colunas nas telas grandes",
-      "Descrição e detalhes do produto compactos, numa coluna ao lado das fotos, com as especificações numa tabela de duas colunas; sanfonas e abas seguem como opção",
-      "Especificações do produto em lista de nome e valor quando o texto do lojista traz esses pares"
+      "O catálogo de temas mostra os segmentos e os recursos do tema, para quem procura um tema filtrar por eles"
     ],
     "demo": "https://tema-mercato.yampi-store.com",
     "images": [
