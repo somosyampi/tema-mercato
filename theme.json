@@ -1,6 +1,6 @@
 {
   "name": "Mercato",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "model": 2,
   "hosts": {
     "frame": [
@@ -48,7 +48,7 @@
       "estilos-prontos"
     ],
     "changes": [
-      "O catálogo de temas mostra os segmentos e os recursos do tema, para quem procura um tema filtrar por eles"
+      "Capturas do catálogo refeitas com o novo nome da loja de demonstração"
     ],
     "demo": "https://tema-mercato.yampi-store.com",
     "images": [
