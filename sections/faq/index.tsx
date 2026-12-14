@@ -1,6 +1,6 @@
-import { JsonLd } from '@yampi/store-components/json-ld'
-import type { RichText as Value } from '@yampi/store-components/lib/rich-text'
-import { RichText } from '@yampi/store-components/rich-text'
+import { JsonLd } from '@useyampi/store-components/json-ld'
+import type { RichText as Value } from '@useyampi/store-components/lib/rich-text'
+import { RichText } from '@useyampi/store-components/rich-text'
 import { Block, Heading, type Props, type Settings } from '../../src/shared'
 
 const plain = (value: Value) =>

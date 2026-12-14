@@ -1,4 +1,4 @@
-import { IMAGE_HOSTS } from '@yampi/storefront-core/theme'
+import { IMAGE_HOSTS } from '@useyampi/storefront-core/theme'
 import type { ImgHTMLAttributes } from 'react'
 import { preload } from 'react-dom'
 
