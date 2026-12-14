@@ -1,5 +1,5 @@
-import type { Model } from '@yampi/storefront-core/model'
-import type { Values } from '@yampi/storefront-core/theme'
+import type { Model } from '@useyampi/storefront-core/model'
+import type { Values } from '@useyampi/storefront-core/theme'
 import { renderToReadableStream } from 'react-dom/server'
 import fonts from '../styles/fonts.css'
 import theme from '../styles/theme.css'

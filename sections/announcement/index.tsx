@@ -1,5 +1,5 @@
-import { toRoute } from '@yampi/store-components/lib/routes'
-import type { Store } from '@yampi/storefront-core/model'
+import { toRoute } from '@useyampi/store-components/lib/routes'
+import type { Store } from '@useyampi/storefront-core/model'
 import type { CSSProperties } from 'react'
 import type { Props } from '../../src/shared'
 import Link from '../../src/shims/link'

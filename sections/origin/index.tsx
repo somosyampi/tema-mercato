@@ -1,4 +1,4 @@
-import type { ImageValue } from '@yampi/storefront-core/model'
+import type { ImageValue } from '@useyampi/storefront-core/model'
 import { Actions, Block, Icon, Lede, Photo, Title, type Props, type Settings } from '../../src/shared'
 
 export default function Origin({ id, settings, store }: Props) {

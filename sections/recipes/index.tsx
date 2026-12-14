@@ -1,4 +1,4 @@
-import { toRoute } from '@yampi/store-components/lib/routes'
+import { toRoute } from '@useyampi/store-components/lib/routes'
 import type { CSSProperties } from 'react'
 import { Actions, Blank, Block, Heading, Icon, Photo, type Props, type Settings } from '../../src/shared'
 import Link from '../../src/shims/link'

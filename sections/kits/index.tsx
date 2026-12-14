@@ -1,7 +1,7 @@
-import { toRoute } from '@yampi/store-components/lib/routes'
-import type { CardProduct } from '@yampi/store-components/lib/types'
-import { Price } from '@yampi/store-components/price'
-import type { ImageValue } from '@yampi/storefront-core/model'
+import { toRoute } from '@useyampi/store-components/lib/routes'
+import type { CardProduct } from '@useyampi/store-components/lib/types'
+import { Price } from '@useyampi/store-components/price'
+import type { ImageValue } from '@useyampi/storefront-core/model'
 import { Blank, Block, Heading, Icon, lines, Photo, type Props, type Settings } from '../../src/shared'
 import Link from '../../src/shims/link'
 

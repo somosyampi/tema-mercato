@@ -1,5 +1,5 @@
-import { toRoute } from '@yampi/store-components/lib/routes'
-import { whatsappUrl } from '@yampi/store-components/topbar'
+import { toRoute } from '@useyampi/store-components/lib/routes'
+import { whatsappUrl } from '@useyampi/store-components/topbar'
 import type { Props } from '../../src/shared'
 import Link from '../../src/shims/link'
 
